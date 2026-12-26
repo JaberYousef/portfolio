@@ -14,10 +14,10 @@ with sync_playwright() as pw:
     preview=os.environ.get("PREVIEW","")
     prefix="deploy-preview-"+str(int(preview))+"--" if preview else ""
     base="https://"+prefix+"yousefjaber.netlify.app/"
-    # The host builds independently. Wait for directory URLs on the new deploy.
+    # The host builds independently. Check for the new head normalization script.
     for _ in range(24):
         probe=context.request.get(base+"orbit/",fail_on_status_code=False)
-        if probe.ok and probe.url.endswith("/orbit/") and "Can you trust" in probe.text():
+        if probe.ok and probe.url.endswith("/orbit/") and "document.head.childNodes" in probe.text():
             break
         time.sleep(5)
     home = page.goto(base)

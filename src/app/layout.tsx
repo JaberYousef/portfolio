@@ -28,7 +28,9 @@ export const viewport: Viewport = {
 };
 
 // Applies a saved theme before first paint so there is no flash.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
+// Hosting can insert whitespace around a head comment after the charset tag.
+// Remove only empty text nodes before React reads the initial head.
+const themeScript = `for(const n of [...document.head.childNodes]){if(n.nodeType===3&&!n.textContent.trim())n.remove()}try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
