@@ -27,8 +27,8 @@ function Links({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-2">
       {project.links.live && (
-        <a href={project.links.live} target={project.slug === "orbit" ? "_self" : "_blank"} rel="noopener noreferrer" className={pill}>
-          {project.slug === "orbit" ? "Explore ORBIT" : "Visit site"} <ArrowUpRight size={13} aria-hidden="true" />
+        <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={pill}>
+          Visit site <ArrowUpRight size={13} aria-hidden="true" />
         </a>
       )}
       {project.links.repo && (
@@ -59,7 +59,7 @@ function FeaturedCard({ project }: { project: Project }) {
   const shot = (
     <Image
       src={project.image!}
-      alt={project.slug === "orbit" ? "ORBIT incident replay" : `Screenshot of the ${project.title} website`}
+      alt={`Screenshot of the ${project.title} website`}
       width={1200}
       height={750}
       sizes="(min-width: 1024px) 34vw, (min-width: 640px) 45vw, 100vw"
@@ -72,7 +72,7 @@ function FeaturedCard({ project }: { project: Project }) {
       {project.links.live ? (
         <a
           href={project.links.live}
-          target={project.slug === "orbit" ? "_self" : "_blank"}
+          target="_blank"
           rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden="true"
@@ -153,7 +153,7 @@ export default function Work() {
 
   return (
     <Section id="work" title="Proof of work." note={sectionNotes.work}>
-      <div className="grid gap-14 sm:grid-cols-2 lg:grid-cols-3 sm:gap-8">
+      <div className="grid gap-14 sm:grid-cols-2 sm:gap-8">
         {featured.map((project, i) => (
           <Reveal key={project.slug} delay={i * 0.08}>
             <FeaturedCard project={project} />
