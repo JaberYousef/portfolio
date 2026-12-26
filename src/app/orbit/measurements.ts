@@ -1,0 +1,107 @@
+// Synthetic batch results from hosted job 160494346475.
+export const measurements = [
+  {
+    "devices": 120,
+    "rounds": 12,
+    "hz": 1,
+    "lateStarts": 0,
+    "stored": 1440,
+    "recordsPerSecond": 120,
+    "p50ms": 10.73,
+    "p95ms": 11.41,
+    "p99ms": 11.41,
+    "p999ms": 11.41,
+    "maxms": 11.41
+  },
+  {
+    "devices": 500,
+    "rounds": 12,
+    "hz": 1,
+    "lateStarts": 0,
+    "stored": 6000,
+    "recordsPerSecond": 500,
+    "p50ms": 12.37,
+    "p95ms": 13.52,
+    "p99ms": 13.52,
+    "p999ms": 13.52,
+    "maxms": 13.52
+  },
+  {
+    "devices": 1000,
+    "rounds": 12,
+    "hz": 1,
+    "lateStarts": 0,
+    "stored": 12000,
+    "recordsPerSecond": 1000,
+    "p50ms": 13.07,
+    "p95ms": 52.04,
+    "p99ms": 52.04,
+    "p999ms": 52.04,
+    "maxms": 52.04
+  },
+  {
+    "devices": 5000,
+    "rounds": 12,
+    "hz": 1,
+    "lateStarts": 0,
+    "stored": 60000,
+    "recordsPerSecond": 5000,
+    "p50ms": 47.22,
+    "p95ms": 154.07,
+    "p99ms": 154.07,
+    "p999ms": 154.07,
+    "maxms": 154.07
+  },
+  {
+    "devices": 10000,
+    "rounds": 12,
+    "hz": 1,
+    "lateStarts": 0,
+    "stored": 120000,
+    "recordsPerSecond": 10000,
+    "p50ms": 49.2,
+    "p95ms": 213.44,
+    "p99ms": 213.44,
+    "p999ms": 213.44,
+    "maxms": 213.44
+  },
+  {
+    "devices": 10000,
+    "rounds": 20,
+    "hz": 5,
+    "lateStarts": 0,
+    "stored": 200000,
+    "recordsPerSecond": 50000,
+    "p50ms": 48.42,
+    "p95ms": 63.67,
+    "p99ms": 211.36,
+    "p999ms": 211.36,
+    "maxms": 211.36
+  },
+  {
+    "devices": 25000,
+    "rounds": 20,
+    "hz": 5,
+    "lateStarts": 0,
+    "stored": 500000,
+    "recordsPerSecond": 125000,
+    "p50ms": 127.12,
+    "p95ms": 319.62,
+    "p99ms": 332.2,
+    "p999ms": 332.2,
+    "maxms": 332.2
+  },
+  {
+    "devices": 10000,
+    "rounds": 8,
+    "hz": 10,
+    "lateStarts": 1,
+    "stored": 80000,
+    "recordsPerSecond": 87719.6,
+    "p50ms": 53.53,
+    "p95ms": 259.41,
+    "p99ms": 259.41,
+    "p999ms": 259.41,
+    "maxms": 259.41
+  }
+];
