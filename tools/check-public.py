@@ -1,4 +1,6 @@
 """Anonymous read-only production check. No shared browser or operator state."""
+import os
+import time
 from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
@@ -6,9 +8,19 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch()
     context = browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
     page = context.new_page()
-    page.on("pageerror",lambda exc: print("Page error",str(exc)[:120]))
+    errors=[]
+    page.on("pageerror",lambda exc: (errors.append(str(exc)[:160]),print("Page error",str(exc)[:160])))
     page.on("response",lambda r: print("HTTP",r.status,urlsplit(r.url).path) if r.status>=400 else None)
-    home = page.goto("https://yousefjaber.netlify.app/")
+    preview=os.environ.get("PREVIEW","")
+    prefix="deploy-preview-"+str(int(preview))+"--" if preview else ""
+    base="https://"+prefix+"yousefjaber.netlify.app/"
+    # The host builds independently. Wait for directory URLs on the new deploy.
+    for _ in range(24):
+        probe=context.request.get(base+"orbit/",fail_on_status_code=False)
+        if probe.ok and probe.url.endswith("/orbit/") and "Can you trust" in probe.text():
+            break
+        time.sleep(5)
+    home = page.goto(base)
     print("Home",home.status,page.url,page.title())
     assert home.ok and page.url.startswith("https://")
     origin = urlsplit(page.url).netloc
@@ -32,4 +44,5 @@ with sync_playwright() as pw:
     page.goto("https://"+origin+"/orbit/mission/")
     expect(page.locator(".ob-kv")).to_contain_text("4.00 V")
     print("Offline replay",page.url)
+    assert not errors,errors
     browser.close()

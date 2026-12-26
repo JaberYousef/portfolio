@@ -1,6 +1,9 @@
 name: Live portfolio smoke check
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-orbit.yml','tools/check-public.py','tools/orbit-export.mjs','next.config.ts','src/app/orbit/**']
   pull_request:
     paths: ['.github/workflows/live-orbit.yml','tools/check-public.py']
 permissions:
@@ -13,7 +16,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Check the production site as an anonymous visitor
+      - name: Check the deployed site as an anonymous visitor
+        env:
+          PREVIEW: ${{ github.event.pull_request.number }}
         run: |
           python3 -m venv "$RUNNER_TEMP/check"
           source "$RUNNER_TEMP/check/bin/activate"

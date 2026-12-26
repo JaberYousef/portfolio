@@ -1,13 +1,11 @@
-import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 
 const digest=createHash("sha256");
 const files=new Set(["/orbit-data/incident.gz.b64","/orbit-data/fleet.js"]);
 for(const section of ["","tutorial","mission","fleet","signals","architecture","experiments","engineering"]){
   const path="/orbit"+(section?"/"+section:"");
-  const html=readFileSync("out"+path+".html","utf8");
-  mkdirSync("out"+path,{recursive:true});
-  writeFileSync("out"+path+"/index.html",html);
+  const html=readFileSync("out"+path+"/index.html","utf8");
   files.add(path+"/");
   digest.update(html);
   for(const match of html.matchAll(/(?:href|src)="(\/_next\/static\/[^"?]+)"/g))files.add(match[1]);
