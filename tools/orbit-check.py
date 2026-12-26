@@ -1,4 +1,5 @@
 """Exercise the exported site with touch, keyboard, reconnect and offline navigation."""
+import base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -48,6 +49,11 @@ def check(engine,width):
             page.get_by_label("Tone",exact=True).fill("90")
             expect(page.locator(".ob-panel")).to_contain_text("38 Hz")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),path
+        if path in ("","mission"):
+            thumb = page.screenshot(type="jpeg",quality=40,scale="css")
+            encoded = base64.b64encode(thumb).decode()
+            for pos in range(0,len(encoded),3000):
+                print("PREVIEW",width,path or "home",pos,encoded[pos:pos+3000])
         page.screenshot(path=f"screens/{engine.name}-{width}-{path or 'intro'}.png",full_page=True)
     if engine.name=="chromium":
         context.set_offline(True)

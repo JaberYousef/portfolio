@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { measurements } from "./measurements";
 
@@ -100,5 +101,5 @@ export default function Lab({section}:{section:string}){
  const architecture=section==="architecture";
  return <><small>{architecture?"SYSTEM WALKTHROUGH":"ENGINEERING NOTEBOOK"}</small><h1>{architecture?"Follow the data":"Decisions I keep coming back to"}</h1>
  {(architecture?layers:notes).map(([title,body],i)=><details className="ob-panel" key={title} open={i===0}><summary>{title}</summary><p>{body}</p></details>)}
- <div className="ob-actions"><a href="/orbit/tutorial/">Investigate the incident →</a><a href="/orbit/experiments/">Inspect the measurements →</a></div></>;
+ <div className="ob-actions"><Link prefetch={false} href="/orbit/tutorial/">Investigate the incident →</Link><Link prefetch={false} href="/orbit/experiments/">Inspect the measurements →</Link></div></>;
 }

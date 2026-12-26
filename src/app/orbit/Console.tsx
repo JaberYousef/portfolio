@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { decodeIncident, type Incident } from "./incident";
 import Globe from "./Globe";
@@ -56,7 +57,7 @@ export default function Console({section}:{section:string}) {
   function next(){const k=(step+1)%5;setStep(k);setAnswer(-1);jump(ticks[k]);setDomain(1);setUnit(0);}
   const controls=<div className="ob-actions"><a className="primary" href={href("tutorial")}>Take the guided tour ↗</a><a href={href("mission")}>Open mission control</a></div>;
   return <main id="main" className="ob">
-    <header><a href="/" className="ob-logo">◉　ORBIT</a><span>SIMULATION　/　01</span><a href="/">← Yousef Jaber</a></header>
+    <header><Link prefetch={false} href="/" className="ob-logo">◉　ORBIT</Link><span>SIMULATION　/　01</span><Link prefetch={false} href="/">← Yousef Jaber</Link></header>
     <nav aria-label="ORBIT">{Object.entries(routes).map(([id,name])=><a key={id} href={href(id)} aria-current={section===id?"page":undefined}>{name}</a>)}</nav>
     {home?<><section className="ob-hero"><div><small>FIELD NOTES　 /　 MISSION OPERATIONS</small>
       <h1>Can you trust<br/>the last reading?</h1>
@@ -92,6 +93,6 @@ export default function Console({section}:{section:string}) {
       <div className="ob-actions"><button className="primary" onClick={()=>{if(tick===60){setTick(1);setPlay(true);}else setPlay(!play);}}>{play&&tick<60?"Pause":"Play"}</button>{ticks.map((t,i)=><button key={t} onClick={()=>{jump(t);setDomain(1);setUnit(0);}}>{["Baseline","First alarm","Outage","Reconnect","Recovery"][i]}</button>)}</div></>}</section>
       </>:!failed&&<p role="status">Loading 60 recorded seconds…</p>}</>:<Lab section={section}/>}
       {failed&&<p role="alert">The replay could not be decoded. Reload online in a recent browser.</p>}
-      <footer>ORBIT　 /　 Synthetic telemetry · {ready?"Offline replay ready":"No physical devices connected"}　 /　 <a href="/">Back to portfolio</a></footer>
+      <footer>ORBIT　 /　 Synthetic telemetry · {ready?"Offline replay ready":"No physical devices connected"}　 /　 <Link prefetch={false} href="/">Back to portfolio</Link></footer>
     </main>;
 }
