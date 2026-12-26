@@ -1,7 +1,5 @@
 """Anonymous read-only production check. No shared browser or operator state."""
 import os
-import difflib
-import re
 import time
 from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
@@ -16,45 +14,12 @@ with sync_playwright() as pw:
     preview=os.environ.get("PREVIEW","")
     prefix="deploy-preview-"+str(int(preview))+"--" if preview else ""
     base="https://"+prefix+"yousefjaber.netlify.app/"
-    # The host builds independently. Wait for directory URLs on the new deploy.
+    # The host builds independently. Check for the new head normalization script.
     for _ in range(24):
         probe=context.request.get(base+"orbit/",fail_on_status_code=False)
-        if probe.ok and probe.url.endswith("/orbit/") and "Can you trust" in probe.text():
+        if probe.ok and probe.url.endswith("/orbit/") and "document.head.childNodes" in probe.text():
             break
         time.sleep(5)
-    if preview:
-        # Compare DOM structure only. Never log script values or credentials.
-        def structure(url):
-            body=context.request.get(url).text()
-            tags=re.findall(r'<(?:!--[^>]*--|/?[a-zA-Z][^>]*)>',body)
-            return [("comment" if tag.startswith("<!--") else tag.split(" ")[0].rstrip(">")) for tag in tags]
-        public=structure("https://yousefjaber.netlify.app/orbit/")
-        candidate=structure(base+"orbit/")
-        print("DOM diff",list(difflib.unified_diff(candidate,public,n=5))[:90])
-        url="https://yousefjaber.netlify.app/orbit/"
-        raw=context.request.get(url).text()
-        print("head structure",repr(raw[:245]))
-        print("body structure",repr(raw[raw.index("<body"):raw.index("<body")+260]))
-        for mode in ("original","head","body","spacing"):
-            probe_ctx=browser.new_context(service_workers="block")
-            tab=probe_ctx.new_page()
-            issues=[]
-            tab.on("pageerror",lambda e: issues.append(str(e)[:38]))
-            def intercept(route):
-                response=route.fetch()
-                body=response.text()
-                if mode=="head":
-                    body=re.sub(r'(<head>.*?<meta[^>]*>)\s*<!--.*?-->\s*',r'\1',body,count=1,flags=re.S)
-                if mode=="body":
-                    body=re.sub(r'(<body[^>]*>)\s+',r'\1',body)
-                if mode=="spacing":
-                    body=re.sub(r'>\s+<','><',body)
-                route.fulfill(response=response,body=body)
-            tab.route(url,intercept)
-            tab.goto(url)
-            tab.wait_for_timeout(1800)
-            print("Experiment",mode,issues)
-            probe_ctx.close()
     home = page.goto(base)
     print("Home",home.status,page.url,page.title())
     assert home.ok and page.url.startswith("https://")

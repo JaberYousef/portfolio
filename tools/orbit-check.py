@@ -17,6 +17,13 @@ def check(engine,width):
             "/orbit" in page.url and request.url.startswith("http") and
             not request.url.startswith("http://127.0.0.1:4173/") else None)
     page.on("pageerror",lambda error: errors.append(str(error)))
+    # Reproduce the whitespace around a comment injected only by production hosting.
+    def insert_comment(route):
+        response=route.fetch()
+        html=response.text().replace('<meta charSet="utf-8"/>','<meta charSet="utf-8"/>\n<!-- host -->\n',1)
+        assert "<!-- host -->" in html
+        route.fulfill(response=response,body=html)
+    page.route("http://127.0.0.1:4173/",insert_comment)
     page.goto("http://127.0.0.1:4173/")
     page.get_by_role("link",name="Explore ORBIT").click()
     page.wait_for_url(BASE)
