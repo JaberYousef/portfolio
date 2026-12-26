@@ -19,7 +19,7 @@ export const site = {
 export const heroLine = "SF Bay Area. Currently building Clovent and Avern.";
 
 export const sectionNotes = {
-  work: "Start with the ORBIT investigation or explore the projects below.",
+  work: "Six projects, three you can try today. Repos are private; happy to walk through the code.",
   experience: "Three roles since 2023, from data pipelines to client products.",
 };
 
@@ -41,20 +41,6 @@ export const stack: StackGroup[] = [
 // team systems work, C++), then the public demo. Repos are private, so only live
 // sites get a link.
 export const projects: Project[] = [
-  {
-    slug: "orbit",
-    featured: true,
-    proof: "Investigate a 60-second telemetry failure",
-    title: "ORBIT",
-    description: "A vehicle keeps moving. Its battery reading stays at 4.00 V. I built a simulator to find out what an operator could actually know when the next packet never arrives.",
-    highlights: ["Follow an incident across 120 simulated vehicles", "Inspect the bytes and replay the recovery"],
-    tags: ["Telemetry", "Systems"],
-    tech: ["Python", "C++", "Rust", "TypeScript", "PostgreSQL"],
-    status: "In progress",
-    year: "2026",
-    image: "/work/orbit.svg",
-    links: { live: "/orbit/" },
-  },
   {
     slug: "clovent",
     featured: true,

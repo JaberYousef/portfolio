@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
-<defs><radialGradient id="a" cx=".26" cy=".1" r=".8"><stop stop-color="#37665e"/><stop offset=".9" stop-color="#0a1215"/></radialGradient></defs>
-<path fill="#0c1214" d="M0 0h1200v750H0z"/>
-<g transform="translate(824 385) rotate(-34)" fill="none" stroke="#a5e5d1">
-<circle r="310" fill="url(#a)"/>
-<ellipse rx="12" ry="310" opacity=".24"/><ellipse ry="12" rx="310" opacity=".14"/><ellipse rx="42" ry="310" opacity=".24"/><ellipse ry="42" rx="310" opacity=".14"/><ellipse rx="72" ry="310" opacity=".24"/><ellipse ry="72" rx="310" opacity=".14"/><ellipse rx="102" ry="310" opacity=".24"/><ellipse ry="102" rx="310" opacity=".14"/><ellipse rx="132" ry="310" opacity=".24"/><ellipse ry="132" rx="310" opacity=".14"/><ellipse rx="162" ry="310" opacity=".24"/><ellipse ry="162" rx="310" opacity=".14"/><ellipse rx="192" ry="310" opacity=".24"/><ellipse ry="192" rx="310" opacity=".14"/><ellipse rx="222" ry="310" opacity=".24"/><ellipse ry="222" rx="310" opacity=".14"/><ellipse rx="252" ry="310" opacity=".24"/><ellipse ry="252" rx="310" opacity=".14"/><ellipse rx="282" ry="310" opacity=".24"/><ellipse ry="282" rx="310" opacity=".14"/>
-<ellipse rx="522" ry="132"/><ellipse rx="422" ry="271" opacity=".5"/><circle cx="-421" cy="-18" r="12" fill="#e2fff6"/><circle cx="245" cy="116.6" r="12" fill="#ffb483" stroke="none"/></g>
-<g fill="#eff9f5" font-family="monospace" font-size="24"><text x="56" y="78" letter-spacing="7">FLEET WATCH</text><text x="52" y="326" font-family="Arial,sans-serif" font-size="116" font-weight="600">ORBIT</text><text x="58" y="395" fill="#ffb483">01 / SIGNAL LOST</text><text x="58" y="686">T + 00:23</text></g></svg>
