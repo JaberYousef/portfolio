@@ -1,4 +1,4 @@
-// Synthetic batch results from hosted job 160494346475.
+// Synthetic batch results from hosted job 160495340826.
 export const measurements = [
   {
     "devices": 120,
@@ -7,11 +7,11 @@ export const measurements = [
     "lateStarts": 0,
     "stored": 1440,
     "recordsPerSecond": 120,
-    "p50ms": 10.73,
-    "p95ms": 11.41,
-    "p99ms": 11.41,
-    "p999ms": 11.41,
-    "maxms": 11.41
+    "p50ms": 14.76,
+    "p95ms": 21.89,
+    "p99ms": 21.89,
+    "p999ms": 21.89,
+    "maxms": 21.89
   },
   {
     "devices": 500,
@@ -20,11 +20,11 @@ export const measurements = [
     "lateStarts": 0,
     "stored": 6000,
     "recordsPerSecond": 500,
-    "p50ms": 12.37,
-    "p95ms": 13.52,
-    "p99ms": 13.52,
-    "p999ms": 13.52,
-    "maxms": 13.52
+    "p50ms": 16.18,
+    "p95ms": 25.46,
+    "p99ms": 25.46,
+    "p999ms": 25.46,
+    "maxms": 25.46
   },
   {
     "devices": 1000,
@@ -33,11 +33,11 @@ export const measurements = [
     "lateStarts": 0,
     "stored": 12000,
     "recordsPerSecond": 1000,
-    "p50ms": 13.07,
-    "p95ms": 52.04,
-    "p99ms": 52.04,
-    "p999ms": 52.04,
-    "maxms": 52.04
+    "p50ms": 18.11,
+    "p95ms": 53.3,
+    "p99ms": 53.3,
+    "p999ms": 53.3,
+    "maxms": 53.3
   },
   {
     "devices": 5000,
@@ -46,11 +46,11 @@ export const measurements = [
     "lateStarts": 0,
     "stored": 60000,
     "recordsPerSecond": 5000,
-    "p50ms": 47.22,
-    "p95ms": 154.07,
-    "p99ms": 154.07,
-    "p999ms": 154.07,
-    "maxms": 154.07
+    "p50ms": 55.3,
+    "p95ms": 93.22,
+    "p99ms": 93.22,
+    "p999ms": 93.22,
+    "maxms": 93.22
   },
   {
     "devices": 10000,
@@ -59,11 +59,11 @@ export const measurements = [
     "lateStarts": 0,
     "stored": 120000,
     "recordsPerSecond": 10000,
-    "p50ms": 49.2,
-    "p95ms": 213.44,
-    "p99ms": 213.44,
-    "p999ms": 213.44,
-    "maxms": 213.44
+    "p50ms": 99.15,
+    "p95ms": 107.45,
+    "p99ms": 107.45,
+    "p999ms": 107.45,
+    "maxms": 107.45
   },
   {
     "devices": 10000,
@@ -72,11 +72,11 @@ export const measurements = [
     "lateStarts": 0,
     "stored": 200000,
     "recordsPerSecond": 50000,
-    "p50ms": 48.42,
-    "p95ms": 63.67,
-    "p99ms": 211.36,
-    "p999ms": 211.36,
-    "maxms": 211.36
+    "p50ms": 97.68,
+    "p95ms": 102.4,
+    "p99ms": 117.65,
+    "p999ms": 117.65,
+    "maxms": 117.65
   },
   {
     "devices": 25000,
@@ -84,24 +84,37 @@ export const measurements = [
     "hz": 5,
     "lateStarts": 0,
     "stored": 500000,
-    "recordsPerSecond": 125000,
-    "p50ms": 127.12,
-    "p95ms": 319.62,
-    "p99ms": 332.2,
-    "p999ms": 332.2,
-    "maxms": 332.2
+    "recordsPerSecond": 123845.4,
+    "p50ms": 188.09,
+    "p95ms": 275.52,
+    "p99ms": 292.65,
+    "p999ms": 292.65,
+    "maxms": 292.65
   },
   {
     "devices": 10000,
     "rounds": 8,
     "hz": 10,
-    "lateStarts": 1,
+    "lateStarts": 0,
     "stored": 80000,
-    "recordsPerSecond": 87719.6,
-    "p50ms": 53.53,
-    "p95ms": 259.41,
-    "p99ms": 259.41,
-    "p999ms": 259.41,
-    "maxms": 259.41
+    "recordsPerSecond": 98847.8,
+    "p50ms": 99.77,
+    "p95ms": 103.57,
+    "p99ms": 103.57,
+    "p999ms": 103.57,
+    "maxms": 103.57
+  },
+  {
+    "devices": 25000,
+    "rounds": 8,
+    "hz": 10,
+    "lateStarts": 6,
+    "stored": 200000,
+    "recordsPerSecond": 128846.7,
+    "p50ms": 189.63,
+    "p95ms": 226.57,
+    "p99ms": 226.57,
+    "p999ms": 226.57,
+    "maxms": 226.57
   }
 ];

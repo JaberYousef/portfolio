@@ -1,5 +1,4 @@
 """Exercise the exported site with touch, keyboard, reconnect and offline navigation."""
-import base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -14,14 +13,16 @@ def check(engine,width):
     page = context.new_page()
     errors = []
     page.on("pageerror",lambda error: errors.append(str(error)))
-    page.goto(BASE)
+    page.goto("http://127.0.0.1:4173/")
+    page.get_by_role("link",name="Explore ORBIT").click()
+    page.wait_for_url(BASE)
     expect(page.locator("h1")).to_contain_text("Can you trust")
     expect(page.locator("footer")).to_contain_text("Offline replay ready",timeout=30000)
     for path in ("","tutorial","mission","fleet","signals","architecture","experiments","engineering"):
         page.goto(BASE+(path+"/" if path else ""))
         expect(page.locator("footer")).to_contain_text("Offline replay ready")
         if path=="tutorial":
-            page.get_by_text("Interrupt the link",exact=False).click()
+            page.get_by_text("Corrupt a packet",exact=False).click()
             expect(page.locator(".ob-kv")).to_contain_text("4.00 V")
             page.get_by_role("button",name="Voltage",exact=True).click()
             expect(page.get_by_text("Investigate the outage",exact=False)).to_be_disabled()
@@ -49,11 +50,14 @@ def check(engine,width):
             page.get_by_label("Tone",exact=True).fill("90")
             expect(page.locator(".ob-panel")).to_contain_text("38 Hz")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),path
-        if path in ("","mission"):
-            thumb = page.screenshot(type="jpeg",quality=40,scale="css")
-            encoded = base64.b64encode(thumb).decode()
-            for pos in range(0,len(encoded),3000):
-                print("PREVIEW",width,path or "home",pos,encoded[pos:pos+3000])
+        if path=="experiments":
+            for name,steps in [("Bit flip",1),("Clock gap",5),("Sensor bias",1),
+                               ("Interrupted delivery",1),("Worker crash",1),("Compound outage",2)]:
+                page.get_by_role("button",name=name,exact=True).click()
+                page.get_by_role("button",name="Inject fault").click()
+                for _ in range(steps):
+                    page.locator("#faults button.primary").click()
+                expect(page.locator("#faults button.primary")).to_have_text("Recovered")
         page.screenshot(path=f"screens/{engine.name}-{width}-{path or 'intro'}.png",full_page=True)
     if engine.name=="chromium":
         context.set_offline(True)

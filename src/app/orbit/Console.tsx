@@ -11,7 +11,7 @@ const href=(s:string)=>s==="overview"?"/orbit/":"/orbit/"+s+"/";
 const labels=["Orbit","Air","Ground","Surface","Subsea"];
 const ticks=[8,11,23,30,50];
 const stages=[
-  ["Establish a baseline","Air 01 and Air 02 have fresh samples. Check their voltage and packet age before the incident begins.","Interrupt the link"],
+  ["Establish a baseline","Air 01 and Air 02 have fresh samples. Check their voltage and packet age before the incident begins.","Corrupt a packet"],
   ["Would you trust 4.00 V?","Six packets just failed the integrity check. Air 01 still looks healthy if you only look at voltage. Which field tells you whether that reading is current?","Investigate the outage"],
   ["The worker is back. Is the link?","The worker completed its retry. All 24 air readings are still stale. A successful computation tells us nothing about which packets reached the receiver.","Restore contact"],
   ["Wait for clock lock","Packets are arriving again. The previous clock estimate expired during the gap. Watch the timing flag while five new probes establish trust.","Check recovery"],
@@ -57,11 +57,11 @@ export default function Console({section}:{section:string}) {
   function next(){const k=(step+1)%5;setStep(k);setAnswer(-1);jump(ticks[k]);setDomain(1);setUnit(0);}
   const controls=<div className="ob-actions"><a className="primary" href={href("tutorial")}>Take the guided tour ↗</a><a href={href("mission")}>Open mission control</a></div>;
   return <main id="main" className="ob">
-    <header><Link prefetch={false} href="/" className="ob-logo">◉　ORBIT</Link><span>SIMULATION　/　01</span><Link prefetch={false} href="/">← Yousef Jaber</Link></header>
+    <header><Link prefetch={false} href="/orbit/" className="ob-logo">◉　ORBIT</Link><span>SIMULATION　/　01</span><Link prefetch={false} href="/">← Yousef Jaber</Link></header>
     <nav aria-label="ORBIT">{Object.entries(routes).map(([id,name])=><a key={id} href={href(id)} aria-current={section===id?"page":undefined}>{name}</a>)}</nav>
     {home?<><section className="ob-hero"><div><small>FIELD NOTES　 /　 MISSION OPERATIONS</small>
       <h1>Can you trust<br/>the last reading?</h1>
-      <p>I started with a question about a satellite I couldn’t reach. If the battery still reads 4.00 volts, how would I know whether it was healthy or the radio had gone quiet?</p>
+      <p>If I’m watching a satellite and its battery reads 4.00 volts for ten minutes straight, is the voltage steady? Or did the radio go quiet ten minutes ago?</p>
       <p>I built ORBIT to follow that number from a simulated sensor to the person looking at the screen. You can replay the minute when things go wrong.</p>
       {controls}</div>
       <figure><Globe assets={frame?.[0][5]??[]}/><figcaption>24 orbital models · drag to rotate · illustrative Earth</figcaption></figure></section>

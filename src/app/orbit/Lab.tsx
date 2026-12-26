@@ -1,3 +1,4 @@
+import Faults from "./Faults";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { measurements } from "./measurements";
@@ -79,15 +80,16 @@ function Experiments(){
  const [swap,toggle]=useState(false);
  const [rate,setRate]=useState(1);
  const [delay,setDelay]=useState(0);
- return <><small>MEASURED RUN　 /　 SINGLE HOST · SERIAL BATCHES</small><h1>Where does it slow down?</h1>
- <p>The generator submits one batch per fleet update, then waits for a database receipt. A slow batch delays the next start. Select a measured workload.</p>
+ return <><small>MEASURED RUN　 /　 SINGLE HOST · SERIAL BATCHES</small><h1>Where does it slow down?</h1><a href="#faults">Jump to the fault bench ↓</a>
+ <p>In this hosted run the generator submits one batch per fleet update, then waits for a database receipt. A slow batch delays the next start. Select a measured workload.</p>
  <div className="ob-actions">{measurements.map((m,i)=><button key={i} aria-pressed={index===i} onClick={()=>pick(i)}>{m.devices.toLocaleString("en-US")} × {m.hz} Hz</button>)}</div>
  <div className="ob-stats">{[[row.recordsPerSecond,"Stored / s"],[row.p50ms+" ms","Median batch"],[row.p95ms+" ms","P95 batch"],[row.lateStarts+" / "+row.rounds,"Starts >1 period late"]].map(([n,l])=><div key={l}><strong>{n}</strong>{l}</div>)}</div>
- <p>{row.stored.toLocaleString("en-US")} updated rows. Target {row.devices*row.hz}/s. Times include reading the generator pipe, HTTP, queue delivery, storage and receipt polling. These short runs count virtual identities on a shared connection. They cannot predict performance with independent radio links.</p>
+ <p>{row.stored.toLocaleString("en-US")} updated rows. Target {row.devices*row.hz}/s. Times include reading the generator pipe, HTTP, queue delivery, storage and receipt polling. A separate connection test uses a loopback collector. These short runs count virtual identities on a shared connection. They cannot predict performance with independent radio links.</p>
  <section className="ob-panel"><small>WHAT IF　 /　 ESTIMATE ONLY</small><h2>Try a slower database</h2>
  <label>Added delay · {delay} ms<input type="range" min={0} max={1000} value={delay} onChange={e=>setDelay(+e.target.value)}/></label>
  <label>Requested rate · {rate} Hz<input type="range" min={1} max={10} value={rate} onChange={e=>setRate(+e.target.value)}/></label>
  <p>At a fixed {row.p50ms+delay} ms per batch, this serial client could process about {Math.floor(row.devices*Math.min(rate,1000/(row.p50ms+delay)))} records/s. This calculation ignores jitter.</p></section>
+ <div id="faults"><Faults/></div>
  <section className="ob-panel"><small>IDENTITY CHECK</small><h2>One alarm. Which vehicle?</h2>
  <p>Air 01 · {swap?"Nominal":"Stale"}　 Air 02 · {swap?"Stale":"Nominal"}</p><button onClick={()=>toggle(!swap)}>Swap labels</button>
  <p role="status">Count check passes. Identity check {swap?"fails":"passes"}. The full campaign checked 54,000 classifications and caught 96 deliberate swaps.</p></section>
