@@ -31,6 +31,30 @@ with sync_playwright() as pw:
         public=structure("https://yousefjaber.netlify.app/orbit/")
         candidate=structure(base+"orbit/")
         print("DOM diff",list(difflib.unified_diff(candidate,public,n=5))[:90])
+        url="https://yousefjaber.netlify.app/orbit/"
+        raw=context.request.get(url).text()
+        print("head structure",repr(raw[:245]))
+        print("body structure",repr(raw[raw.index("<body"):raw.index("<body")+260]))
+        for mode in ("original","head","body","spacing"):
+            probe_ctx=browser.new_context(service_workers="block")
+            tab=probe_ctx.new_page()
+            issues=[]
+            tab.on("pageerror",lambda e: issues.append(str(e)[:38]))
+            def intercept(route):
+                response=route.fetch()
+                body=response.text()
+                if mode=="head":
+                    body=re.sub(r'(<head>.*?<meta[^>]*>)\s*<!--.*?-->\s*',r'\1',body,count=1,flags=re.S)
+                if mode=="body":
+                    body=re.sub(r'(<body[^>]*>)\s+',r'\1',body)
+                if mode=="spacing":
+                    body=re.sub(r'>\s+<','><',body)
+                route.fulfill(response=response,body=body)
+            tab.route(url,intercept)
+            tab.goto(url)
+            tab.wait_for_timeout(1800)
+            print("Experiment",mode,issues)
+            probe_ctx.close()
     home = page.goto(base)
     print("Home",home.status,page.url,page.title())
     assert home.ok and page.url.startswith("https://")
