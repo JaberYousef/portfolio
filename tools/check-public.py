@@ -1,0 +1,35 @@
+"""Anonymous read-only production check. No shared browser or operator state."""
+from urllib.parse import urlsplit
+from playwright.sync_api import expect, sync_playwright
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    context = browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
+    page = context.new_page()
+    page.on("pageerror",lambda exc: print("Page error",str(exc)[:120]))
+    page.on("response",lambda r: print("HTTP",r.status,urlsplit(r.url).path) if r.status>=400 else None)
+    home = page.goto("https://yousefjaber.netlify.app/")
+    print("Home",home.status,page.url,page.title())
+    assert home.ok and page.url.startswith("https://")
+    origin = urlsplit(page.url).netloc
+    page.get_by_role("link",name="Explore ORBIT").tap(timeout=15000)
+    expect(page.locator("h1")).to_contain_text("Can you trust",timeout=15000)
+    print("Overview",page.url)
+    expect(page.locator("footer")).to_contain_text("Offline replay ready",timeout=20000)
+    page.get_by_text("Take the guided tour",exact=False).tap()
+    page.get_by_text("Corrupt a packet",exact=False).tap(timeout=15000)
+    expect(page.locator(".ob-kv")).to_contain_text("4.00 V")
+    print("Tutorial",page.url)
+    page.get_by_role("button",name="Packet age",exact=True).tap()
+    page.get_by_text("Investigate the outage",exact=False).tap()
+    page.get_by_text("Restore contact",exact=False).tap()
+    page.get_by_text("Check recovery",exact=False).tap()
+    expect(page.locator(".ob-line").first).to_contain_text("120 / 120")
+    page.get_by_role("link",name="Fleet",exact=True).tap()
+    expect(page.get_by_text("10,000 matches")).to_be_visible()
+    print("Inventory",page.url)
+    context.set_offline(True)
+    page.goto("https://"+origin+"/orbit/mission/")
+    expect(page.locator(".ob-kv")).to_contain_text("4.00 V")
+    print("Offline replay",page.url)
+    browser.close()
