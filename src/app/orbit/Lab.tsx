@@ -85,6 +85,10 @@ function Experiments(){
  <div className="ob-actions">{measurements.map((m,i)=><button key={i} aria-pressed={index===i} onClick={()=>pick(i)}>{m.devices.toLocaleString("en-US")} × {m.hz} Hz</button>)}</div>
  <div className="ob-stats">{[[row.recordsPerSecond,"Stored / s"],[row.p50ms+" ms","Median batch"],[row.p95ms+" ms","P95 batch"],[row.lateStarts+" / "+row.rounds,"Starts >1 period late"]].map(([n,l])=><div key={l}><strong>{n}</strong>{l}</div>)}</div>
  <p>{row.stored.toLocaleString("en-US")} updated rows. Target {row.devices*row.hz}/s. Times include reading the generator pipe, HTTP, queue delivery, storage and receipt polling. A separate connection test uses a loopback collector. These short runs count virtual identities on a shared connection. They cannot predict performance with independent radio links.</p>
+ <section className="ob-panel"><small>SEPARATE TEST　 /　 10,000 OPEN TCP SESSIONS</small>
+ <h2>What if every device connects?</h2><p>It took 2.759 seconds to connect 10,000 clients to one collector. Each sent a record, then waited until the database confirmed the complete batch. All 30,000 updates across three rounds were stored.</p>
+ <div className="ob-kv">{[810.66,945.99,797.48].map((ms,i)=><div key={ms}>Round {i+1}<b>{ms} ms</b></div>)}</div>
+ <p>The clients and collector shared one machine. This measures local socket handling and storage acknowledgment. A wide-area test would need separate hosts.</p></section>
  <section className="ob-panel"><small>WHAT IF　 /　 ESTIMATE ONLY</small><h2>Try a slower database</h2>
  <label>Added delay · {delay} ms<input type="range" min={0} max={1000} value={delay} onChange={e=>setDelay(+e.target.value)}/></label>
  <label>Requested rate · {rate} Hz<input type="range" min={1} max={10} value={rate} onChange={e=>setRate(+e.target.value)}/></label>

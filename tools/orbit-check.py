@@ -12,6 +12,10 @@ def check(engine,width):
                                   is_mobile=width<600,reduced_motion="reduce")
     page = context.new_page()
     errors = []
+    external = []
+    page.on("request",lambda request: external.append(request.url) if
+            "/orbit" in page.url and request.url.startswith("http") and
+            not request.url.startswith("http://127.0.0.1:4173/") else None)
     page.on("pageerror",lambda error: errors.append(str(error)))
     page.goto("http://127.0.0.1:4173/")
     page.get_by_role("link",name="Explore ORBIT").click()
@@ -50,6 +54,8 @@ def check(engine,width):
             page.get_by_label("Tone",exact=True).fill("90")
             expect(page.locator(".ob-panel")).to_contain_text("38 Hz")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),path
+        assert page.locator("main h1, main h2").count()>0
+        assert page.evaluate("!document.querySelector('input[type=password]')")
         if path=="experiments":
             for name,steps in [("Bit flip",1),("Clock gap",5),("Sensor bias",1),
                                ("Interrupted delivery",1),("Worker crash",1),("Compound outage",2)]:
@@ -64,6 +70,7 @@ def check(engine,width):
         page.goto(BASE+"mission/")
         expect(page.locator(".ob-kv")).to_contain_text("4.00 V")
     assert not errors,errors
+    assert not external,external
     browser.close()
 
 
