@@ -31,6 +31,23 @@ try {
 } catch (err) {
   errors.push(err.message);
 }
+// The publisher accepted these exact two credited adaptations for this site.
+// Keep that decision separate from the underlying image license.
+function creditedMap(file, record, digest) {
+  if (!["earth-day.jpg", "earth-night.jpg"].includes(file)) return false;
+  const approval = record?.publisherApproval;
+  if (!approval || record.sha256 !== digest || approval.assetSha256 !== digest ||
+      approval.scope !== "Yousef Jaber portfolio and included ORBIT film only" ||
+      approval.date !== "2027-01-02" || !record.reviewedBy ||
+      !/^[a-f0-9]{64}$/.test(record.sourceSha256) ||
+      !/^https:\/\/raw\.githubusercontent\.com\/vasturiano\/three-globe\/[a-f0-9]{40}\/example\/img\/earth-(blue-marble|night)\.jpg$/.test(record.source)) return false;
+  const link = record.source.replace("raw.githubusercontent.com/vasturiano/three-globe/", "github.com/vasturiano/three-globe/blob/");
+  const credits = content("orbit-credits.txt").toString();
+  if (link !== approval.creditUrl || !credits.includes(link) || !credits.includes("Vasco Asturiano") ||
+      !credits.includes("MIT License") || !credits.includes("reuse terms for these two particular files remain unconfirmed")) return false;
+  console.warn(file + " has publisher approval with attribution. Third-party rights remain unverified.");
+  return true;
+}
 const approved = new Set();
 for (const file of required) {
   try {
@@ -38,7 +55,7 @@ for (const file of required) {
     console.log(digest, file);
     const missing = (records[file]?.dependencies ?? []).filter(dep => !approved.has(dep));
     if (missing.length) errors.push(file + " requires " + missing.join(", "));
-    else if (!valid(records[file], digest)) errors.push("Review missing or outdated: " + file);
+    else if (!valid(records[file], digest) && !creditedMap(file, records[file], digest)) errors.push("Review missing or outdated: " + file);
     else approved.add(file);
   } catch (err) {
     errors.push(err.message);

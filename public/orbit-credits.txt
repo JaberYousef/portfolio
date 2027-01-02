@@ -9,7 +9,7 @@ reuse terms for these two particular files remain unconfirmed.
 Day map
 https://github.com/vasturiano/three-globe/blob/01b3eccb5dffe347b6d03251e35d201ba8ec06e5/example/img/earth-blue-marble.jpg
 Night map
-https://github.com/vasturiano/three-globe/blob/42c56550e7a099e9be789fbfbb4b0e8a69478947/example/img/earth-night.jpg
+https://github.com/vasturiano/three-globe/blob/3514b8fbf72c5768f094453f3904c72140e2aa65/example/img/earth-night.jpg
 NASA imagery guidelines
 https://www.nasa.gov/nasa-brand-center/images-and-media/
 

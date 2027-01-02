@@ -4,20 +4,32 @@
     "owner": null,
     "source": "https://raw.githubusercontent.com/vasturiano/three-globe/01b3eccb5dffe347b6d03251e35d201ba8ec06e5/example/img/earth-blue-marble.jpg",
     "permission": null,
-    "reviewedBy": "ORBIT source comparison, 2026-12-30",
+    "reviewedBy": "ORBIT source comparison, 2027-01-02",
     "sourceSha256": "228deba2e4b600146bdcb6cfa359b8ead6aacc2b1c13550a29cd82824cfa1c01",
     "sourceLicense": "MIT for three-globe. NASA derivation credited by the film author. Underlying image author and terms not independently confirmed.",
-    "reviewStatus": "Exact upstream file confirmed. Original source or permission for reuse remains unverified."
+    "reviewStatus": "Original third-party ownership and reuse terms unverified. Portfolio publisher approved use with attribution.",
+    "publisherApproval": {
+      "scope": "Yousef Jaber portfolio and included ORBIT film only",
+      "date": "2027-01-02",
+      "assetSha256": "dcd29c5874c94c05ca2b2916b007c97c840a2b038d858709e85217ce1a1a079c",
+      "creditUrl": "https://github.com/vasturiano/three-globe/blob/01b3eccb5dffe347b6d03251e35d201ba8ec06e5/example/img/earth-blue-marble.jpg"
+    }
   },
   "earth-night.jpg": {
     "sha256": "1282a1b4b7d33f09e4d066d4383ea1d193d4d9fce1ff33e88eb2498a0a23e197",
     "owner": null,
-    "source": "https://raw.githubusercontent.com/vasturiano/three-globe/42c56550e7a099e9be789fbfbb4b0e8a69478947/example/img/earth-night.jpg",
+    "source": "https://raw.githubusercontent.com/vasturiano/three-globe/3514b8fbf72c5768f094453f3904c72140e2aa65/example/img/earth-night.jpg",
     "permission": null,
-    "reviewedBy": "ORBIT source comparison, 2026-12-30",
+    "reviewedBy": "ORBIT source comparison, 2027-01-02",
     "sourceSha256": "355ab23dd1323315b393d7b91dd2d7ee223a1cbaaba2b48dc72ba90d371ced24",
     "sourceLicense": "MIT for three-globe. NASA derivation credited by the film author. Underlying image author and terms not independently confirmed.",
-    "reviewStatus": "Exact upstream file confirmed. Original source or permission for reuse remains unverified."
+    "reviewStatus": "Original third-party ownership and reuse terms unverified. Portfolio publisher approved use with attribution.",
+    "publisherApproval": {
+      "scope": "Yousef Jaber portfolio and included ORBIT film only",
+      "date": "2027-01-02",
+      "assetSha256": "1282a1b4b7d33f09e4d066d4383ea1d193d4d9fce1ff33e88eb2498a0a23e197",
+      "creditUrl": "https://github.com/vasturiano/three-globe/blob/3514b8fbf72c5768f094453f3904c72140e2aa65/example/img/earth-night.jpg"
+    }
   },
   "earth-clouds.jpg": {
     "sha256": "2a1ed7332232b33c097fcf0c15ffe436f460a434c108f2c0157261a6b8aeaf96",
@@ -34,31 +46,31 @@
   },
   "last-contact.mp4": {
     "sha256": "89a70ad9429a4e71c4ba24e583aaeddb2e906b44616da8a37d22d71d4c6e4a40",
-    "owner": null,
+    "owner": "Yousef Jaber (ORBIT production)",
     "source": "Original ORBIT rendering pipeline (film-source/reel.py and score generators)",
-    "permission": null,
-    "reviewedBy": null,
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02",
     "dependencies": [
       "earth-day.jpg",
       "earth-night.jpg",
       "earth-clouds.jpg"
     ],
     "audioProvenance": "Local procedural synthesis documented in FILM-README.md and score.py / score_short.py. No third-party recording identified.",
-    "reviewStatus": "Original production identified. Distribution pending underlying image evidence."
+    "reviewStatus": "Original production with credited dependencies."
   },
   "last-contact-short.mp4": {
     "sha256": "71d48d5032af57b4de8cc3f79d37f81cb3eb53cc82e2c3d05dd4431ccba7b114",
-    "owner": null,
+    "owner": "Yousef Jaber (ORBIT production)",
     "source": "Original ORBIT rendering pipeline (film-source/reel.py and score generators)",
-    "permission": null,
-    "reviewedBy": null,
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02",
     "dependencies": [
       "earth-day.jpg",
       "earth-night.jpg",
       "earth-clouds.jpg"
     ],
     "audioProvenance": "Local procedural synthesis documented in FILM-README.md and score.py / score_short.py. No third-party recording identified.",
-    "reviewStatus": "Original production identified. Distribution pending underlying image evidence."
+    "reviewStatus": "Original production with credited dependencies."
   },
   "chapters/orbit.webp": {
     "sha256": "d5ff9a4692246d92bee7d470d11d133c28ce2df72898a488ed2166a8e3c0e8ff",
@@ -68,7 +80,10 @@
       "earth-night.jpg",
       "earth-clouds.jpg"
     ],
-    "reviewStatus": "Check Earth imagery before release."
+    "reviewStatus": "Original production with credited dependencies.",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02"
   },
   "chapters/orbit-tall.webp": {
     "sha256": "987cb66355bf06725a7a0a3de230eb9f712ce219cbe44d46d50364b8973dd48f",
@@ -78,7 +93,10 @@
       "earth-night.jpg",
       "earth-clouds.jpg"
     ],
-    "reviewStatus": "Check Earth imagery before release."
+    "reviewStatus": "Original production with credited dependencies.",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02"
   },
   "chapters/orbit.mp4": {
     "sha256": "ba746c33ae1e86b0ceef33157600616d3ddab01dadb34de714b163465dca7fff",
@@ -88,6 +106,9 @@
       "earth-night.jpg",
       "earth-clouds.jpg"
     ],
-    "reviewStatus": "Check Earth imagery before release."
+    "reviewStatus": "Original production with credited dependencies.",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02"
   }
 }
