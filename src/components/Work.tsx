@@ -9,8 +9,7 @@ import type { Project } from "@/types";
 import Reveal from "./Reveal";
 import Section from "./Section";
 
-const pill =
-  "inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong px-4 font-mono text-[12px] text-fg transition-colors duration-200 hover:bg-fg hover:text-bg";
+const button = "btn btn-small";
 
 function Status({ status }: { status: Project["status"] }) {
   const live = status === "Live" || status === "Early access";
@@ -27,12 +26,12 @@ function Links({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-2">
       {project.links.live && (
-        <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={pill}>
+        <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={button}>
           Visit site <ArrowUpRight size={13} aria-hidden="true" />
         </a>
       )}
       {project.links.repo && (
-        <a href={project.links.repo} target="_blank" rel="noopener noreferrer" className={pill}>
+        <a href={project.links.repo} target="_blank" rel="noopener noreferrer" className={button}>
           Source <ArrowUpRight size={13} aria-hidden="true" />
         </a>
       )}
@@ -62,7 +61,7 @@ function FeaturedCard({ project }: { project: Project }) {
       alt={`Screenshot of the ${project.title} website`}
       width={1200}
       height={750}
-      sizes="(min-width: 1024px) 34vw, (min-width: 640px) 45vw, 100vw"
+      sizes="(min-width: 640px) 45vw, 100vw"
       className="h-auto w-full transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.03]"
     />
   );
@@ -76,12 +75,12 @@ function FeaturedCard({ project }: { project: Project }) {
           rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden="true"
-          className="block overflow-hidden rounded-md border border-line"
+          className="block overflow-hidden border border-line"
         >
           {shot}
         </a>
       ) : (
-        <div className="overflow-hidden rounded-md border border-line">{shot}</div>
+        <div className="overflow-hidden border border-line">{shot}</div>
       )}
 
       <div className="mt-6 flex items-baseline justify-between gap-4">
@@ -109,7 +108,7 @@ function Panel({ project }: { project: Project }) {
       {hasMedia && (
         <div className="md:col-span-5">
           {project.image ? (
-            <div className="overflow-hidden rounded-md border border-line">
+            <div className="overflow-hidden border border-line">
               <Image
                 src={project.image}
                 alt={`Screenshot of the ${project.title} website`}
@@ -119,7 +118,7 @@ function Panel({ project }: { project: Project }) {
               />
             </div>
           ) : (
-            <div className="grid aspect-[16/10] place-items-center rounded-md border border-line bg-bg-elev">
+            <div className="grid aspect-[16/10] place-items-center border border-line bg-bg-elev">
               <Image
                 src={project.logo!}
                 alt={`${project.title} logo`}
@@ -148,8 +147,9 @@ function Panel({ project }: { project: Project }) {
 export default function Work() {
   const [open, setOpen] = useState<string | null>(null);
   const reduce = useReducedMotion();
-  const featured = projects.filter((p) => p.featured && p.image);
-  const rest = projects.filter((p) => !featured.includes(p));
+  const listed = projects.filter((p) => p.slug !== "orbit"); // ORBIT has its own section above
+  const featured = listed.filter((p) => p.featured && p.image);
+  const rest = listed.filter((p) => !featured.includes(p));
 
   return (
     <Section id="work" title="Proof of work." note={sectionNotes.work}>

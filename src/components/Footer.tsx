@@ -8,7 +8,7 @@ export default function Footer() {
         <span>
           &copy; {new Date().getFullYear()} {site.name}
         </span>
-        <a href="#top" className="inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-fg">
+        <a href="#top" className="-my-3 inline-flex min-h-11 items-center gap-1.5 transition-colors duration-200 hover:text-fg">
           Back to top <ArrowUp size={12} aria-hidden="true" />
         </a>
       </div>

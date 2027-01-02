@@ -8,7 +8,7 @@ import Section from "./Section";
 function Mark({ role }: { role: Role }) {
   if (role.logo) {
     return (
-      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-md border border-line bg-white p-1.5">
+      <span className="grid size-11 shrink-0 place-items-center overflow-hidden border border-line bg-white p-1.5">
         <Image src={role.logo} alt="" width={40} height={40} className="size-full object-contain" />
       </span>
     );
@@ -21,7 +21,7 @@ function Mark({ role }: { role: Role }) {
   return (
     <span
       aria-hidden="true"
-      className="grid size-11 shrink-0 place-items-center rounded-md border border-line bg-bg-elev font-mono text-[12px] text-fg"
+      className="grid size-11 shrink-0 place-items-center border border-line bg-bg-elev font-mono text-[12px] text-fg"
     >
       {initials}
     </span>

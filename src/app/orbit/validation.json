@@ -1,0 +1,72 @@
+{
+  "endurance": {
+    "mode": "cumulative",
+    "continuous": false,
+    "cycles": 86400,
+    "packets": 345600,
+    "segments": [
+      54970,
+      451,
+      30979
+    ],
+    "audit": [
+      {
+        "sqlite": "ok",
+        "groups": 54970,
+        "received": 219880,
+        "replayed": 0,
+        "corrupt": 0,
+        "clockErrors": 0,
+        "rollovers": 4
+      },
+      {
+        "sqlite": "ok",
+        "groups": 451,
+        "received": 1804,
+        "replayed": 0,
+        "corrupt": 0,
+        "clockErrors": 0,
+        "rollovers": 1
+      },
+      {
+        "sqlite": "ok",
+        "groups": 30979,
+        "received": 123916,
+        "replayed": 0,
+        "corrupt": 0,
+        "clockErrors": 0,
+        "rollovers": 2
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "label": "Flight protection",
+      "caught": 27,
+      "total": 27,
+      "invalid": 0,
+      "equivalent": 0
+    },
+    {
+      "label": "Health checks",
+      "caught": 14,
+      "total": 14,
+      "invalid": 0,
+      "equivalent": 0
+    },
+    {
+      "label": "Output protection",
+      "caught": 9,
+      "total": 9,
+      "invalid": 0,
+      "equivalent": 0
+    },
+    {
+      "label": "Packet decoder",
+      "caught": 34,
+      "total": 34,
+      "invalid": 10,
+      "equivalent": 2
+    }
+  ]
+}

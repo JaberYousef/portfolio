@@ -1,0 +1,126 @@
+{
+  "earth-day.jpg": {
+    "sha256": "dcd29c5874c94c05ca2b2916b007c97c840a2b038d858709e85217ce1a1a079c",
+    "owner": null,
+    "source": "https://raw.githubusercontent.com/vasturiano/three-globe/01b3eccb5dffe347b6d03251e35d201ba8ec06e5/example/img/earth-blue-marble.jpg",
+    "permission": null,
+    "reviewedBy": "ORBIT source comparison, 2027-01-02",
+    "sourceSha256": "228deba2e4b600146bdcb6cfa359b8ead6aacc2b1c13550a29cd82824cfa1c01",
+    "sourceLicense": "MIT for three-globe. NASA derivation credited by the film author. Underlying image author and terms not independently confirmed.",
+    "reviewStatus": "Original third-party ownership and reuse terms unverified. Portfolio publisher approved use with attribution.",
+    "publisherApproval": {
+      "scope": "Yousef Jaber portfolio and included ORBIT film only",
+      "date": "2027-01-02",
+      "assetSha256": "dcd29c5874c94c05ca2b2916b007c97c840a2b038d858709e85217ce1a1a079c",
+      "creditUrl": "https://github.com/vasturiano/three-globe/blob/01b3eccb5dffe347b6d03251e35d201ba8ec06e5/example/img/earth-blue-marble.jpg"
+    }
+  },
+  "earth-night.jpg": {
+    "sha256": "1282a1b4b7d33f09e4d066d4383ea1d193d4d9fce1ff33e88eb2498a0a23e197",
+    "owner": null,
+    "source": "https://raw.githubusercontent.com/vasturiano/three-globe/3514b8fbf72c5768f094453f3904c72140e2aa65/example/img/earth-night.jpg",
+    "permission": null,
+    "reviewedBy": "ORBIT source comparison, 2027-01-02",
+    "sourceSha256": "355ab23dd1323315b393d7b91dd2d7ee223a1cbaaba2b48dc72ba90d371ced24",
+    "sourceLicense": "MIT for three-globe. NASA derivation credited by the film author. Underlying image author and terms not independently confirmed.",
+    "reviewStatus": "Original third-party ownership and reuse terms unverified. Portfolio publisher approved use with attribution.",
+    "publisherApproval": {
+      "scope": "Yousef Jaber portfolio and included ORBIT film only",
+      "date": "2027-01-02",
+      "assetSha256": "1282a1b4b7d33f09e4d066d4383ea1d193d4d9fce1ff33e88eb2498a0a23e197",
+      "creditUrl": "https://github.com/vasturiano/three-globe/blob/3514b8fbf72c5768f094453f3904c72140e2aa65/example/img/earth-night.jpg"
+    }
+  },
+  "earth-clouds.jpg": {
+    "sha256": "2a1ed7332232b33c097fcf0c15ffe436f460a434c108f2c0157261a6b8aeaf96",
+    "owner": "Solar System Scope",
+    "source": "https://raw.githubusercontent.com/mrdoob/three.js/c795e463367abeb6928175e29e0ae8e2429c7970/examples/textures/planets/earth_bump_roughness_clouds_4096.jpg",
+    "permission": "CC BY 4.0, cloud channel extracted and recompressed. See orbit-credits.txt.",
+    "reviewedBy": "ORBIT source comparison, 2026-12-30",
+    "sourceSha256": "0796f4211c209d1afe9e26a06a283cdc21434430a780a25457b2417568a8591e",
+    "basis": [
+      "https://threejs-journey.com/lessons/earth-shaders",
+      "https://github.com/mrdoob/three.js/pull/29003",
+      "https://www.solarsystemscope.com/textures/"
+    ]
+  },
+  "last-contact.mp4": {
+    "sha256": "89a70ad9429a4e71c4ba24e583aaeddb2e906b44616da8a37d22d71d4c6e4a40",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "source": "Original ORBIT rendering pipeline (film-source/reel.py and score generators)",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02",
+    "dependencies": [
+      "earth-day.jpg",
+      "earth-night.jpg",
+      "earth-clouds.jpg"
+    ],
+    "audioProvenance": "Local procedural synthesis documented in FILM-README.md and score.py / score_short.py. No third-party recording identified.",
+    "reviewStatus": "Original production with credited dependencies."
+  },
+  "last-contact-short.mp4": {
+    "sha256": "71d48d5032af57b4de8cc3f79d37f81cb3eb53cc82e2c3d05dd4431ccba7b114",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "source": "Original ORBIT rendering pipeline (film-source/reel.py and score generators)",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02",
+    "dependencies": [
+      "earth-day.jpg",
+      "earth-night.jpg",
+      "earth-clouds.jpg"
+    ],
+    "audioProvenance": "Local procedural synthesis documented in FILM-README.md and score.py / score_short.py. No third-party recording identified.",
+    "reviewStatus": "Original production with credited dependencies."
+  },
+  "chapters/orbit.webp": {
+    "sha256": "d5ff9a4692246d92bee7d470d11d133c28ce2df72898a488ed2166a8e3c0e8ff",
+    "source": "ORBIT space chapter export",
+    "dependencies": [
+      "earth-day.jpg",
+      "earth-night.jpg",
+      "earth-clouds.jpg"
+    ],
+    "reviewStatus": "Original production with credited dependencies.",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02"
+  },
+  "chapters/orbit-tall.webp": {
+    "sha256": "987cb66355bf06725a7a0a3de230eb9f712ce219cbe44d46d50364b8973dd48f",
+    "source": "ORBIT space chapter export",
+    "dependencies": [
+      "earth-day.jpg",
+      "earth-night.jpg",
+      "earth-clouds.jpg"
+    ],
+    "reviewStatus": "Original production with credited dependencies.",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02"
+  },
+  "chapters/orbit.mp4": {
+    "sha256": "ba746c33ae1e86b0ceef33157600616d3ddab01dadb34de714b163465dca7fff",
+    "source": "ORBIT space chapter export",
+    "dependencies": [
+      "earth-day.jpg",
+      "earth-night.jpg",
+      "earth-clouds.jpg"
+    ],
+    "reviewStatus": "Original production with credited dependencies.",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02"
+  },
+  "last-contact-short.webm": {
+    "sha256": "4d6b5fa32723add7c57de79bfaa1abcb1aa96d65d3f4676fa17fd5bfbf32fe89",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "source": "VP9 and Opus transcode of last-contact-short.mp4",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02",
+    "dependencies": [
+      "last-contact-short.mp4"
+    ],
+    "audioProvenance": "Local procedural synthesis documented in FILM-README.md and score.py / score_short.py. No third-party recording identified.",
+    "reviewStatus": "Original production with credited dependencies."
+  }
+}

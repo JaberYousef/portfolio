@@ -11,12 +11,12 @@ export const site = {
   // The second part is set in the accent color.
   headline: ["Software engineer building things people", "actually use."],
   intro:
-    "I work across full-stack and AI, most recently on Clovent, an AI agent now used by active real estate agents.",
+    "I build full-stack products, AI tools and real-time systems. My latest project, ORBIT, started with a question about how to spot a failing sensor when the data looks fine.",
   description:
     "Yousef Jaber is a software engineer in the SF Bay Area building full-stack products, AI pipelines, and real-time systems. UC Santa Cruz CS ’25.",
 };
 
-export const heroLine = "SF Bay Area. Currently building Clovent and Avern.";
+export const heroLine = "SF Bay Area. Software engineer.";
 
 export const sectionNotes = {
   work: "Six projects, three you can try today. Repos are private; happy to walk through the code.",
@@ -31,16 +31,41 @@ export const navLinks = [
 ];
 
 export const stack: StackGroup[] = [
-  { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "C/C++", "SQL", "GraphQL"] },
-  { label: "Product", items: ["React", "Next.js", "Node.js", "Express", "FastAPI", "PostgreSQL", "Supabase"] },
-  { label: "AI & data", items: ["OpenAI", "Anthropic", "Gemini", "Whisper", "Pandas", "NumPy", "scikit-learn"] },
-  { label: "Infrastructure", items: ["AWS", "GCP", "Docker", "Redis", "BullMQ", "Vercel", "Vitest"] },
+  { label: "Languages", items: ["C/C++", "Python", "C#", "Rust", "TypeScript", "JavaScript", "Lua", "SQL", "GraphQL", "HTML/CSS"] },
+  { label: "Systems & networking", items: ["Linux", "POSIX serial I/O", "TCP/UDP", "WebSockets (Socket.IO)", "REST APIs", "microservices", "distributed tracing"] },
+  { label: "Frameworks & libraries", items: ["Node.js", "Express.js", "NestJS", "FastAPI", "React", "Next.js", "OpenCV", "Pandas", "NumPy", "scikit-learn"] },
+  { label: "Databases & storage", items: ["PostgreSQL", "SQL Server", "Redis", "SQLite", "Supabase", "Cloudflare D1", "AWS S3"] },
+  { label: "Cloud & DevOps", items: ["AWS (EC2, ECS, RDS, IAM)", "GCP", "Cloudflare Workers", "Docker", "Git", "CI/CD", "Vercel", "OpenAPI/Swagger"] },
+  { label: "AI & data", items: ["Machine learning", "image processing", "OpenAI", "Anthropic", "Gemini", "Whisper", "SciPy"] },
+  { label: "Messaging & observability", items: ["BullMQ", "NATS JetStream", "OpenTelemetry", "Prometheus", "Grafana"] },
+  { label: "Testing & performance", items: ["Unit testing (Vitest)", "Playwright", "load testing", "debugging", "performance optimization", "GitHub Actions"] },
+];
+
+export const orbitStack: StackGroup[] = [
+  { label: "Flight software", items: ["Zephyr RTOS", "ARM Cortex-M4 emulation (QEMU)", "task scheduling", "fault detection, isolation and recovery"] },
+  { label: "Telemetry & protocols", items: ["CCSDS Space Packets", "transfer frames", "telemetry decommutation", "CFDP", "Wireshark", "Lua dissectors"] },
+  { label: "Simulation & control", items: ["SGP4 orbit propagation", "attitude dynamics", "Kalman filtering", "closed-loop control", "digital signal processing", "WebGL2"] },
+  { label: "Verification", items: ["Linux network namespaces", "clock synchronization", "fault injection", "deterministic replay", "endurance testing", "ASan/UBSan"] },
 ];
 
 // Order is deliberate: live products with real users first, then depth (pipelines,
 // team systems work, C++), then the public demo. Repos are private, so only live
 // sites get a link.
 export const projects: Project[] = [
+  {
+    slug: "orbit",
+    featured: true,
+    proof: "Investigate a missing update in a 60-second replay",
+    title: "ORBIT",
+    description: "I built ORBIT to follow a sensor reading from the flight computer to the ground station. At 11 seconds, two aircraft show the same battery voltage. Only one reading is current.",
+    highlights: ["Follow an incident across 120 simulated vehicles", "Inspect the bytes and replay the recovery"],
+    tags: ["Telemetry", "Systems"],
+    tech: ["C", "C++", "Python", "Rust", "Zephyr", "TypeScript", "PostgreSQL"],
+    status: "In progress",
+    year: "2026",
+    image: "/chapters/orbit.webp",
+    links: { live: "/orbit/" },
+  },
   {
     slug: "clovent",
     featured: true,
