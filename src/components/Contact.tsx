@@ -7,9 +7,9 @@ export default function Contact() {
   return (
     <section id="contact" className="container-page pb-10 pt-32 md:pt-48">
       <Reveal>
-        <h2 className="font-display text-[clamp(42px,6.4vw,92px)] font-semibold leading-[0.98] tracking-[-0.035em]">
+        <h2 className="font-display text-[clamp(44px,8.4vw,150px)] font-semibold leading-[0.94] tracking-[-0.035em]">
           Got something
-          <span className="block text-accent">worth building?</span>
+          <span className="block">worth building?</span>
         </h2>
       </Reveal>
 
@@ -37,10 +37,10 @@ export default function Contact() {
         <div className="flex flex-col gap-2">
           <dt className="label">Elsewhere</dt>
           <dd className="flex gap-4 text-[15px]">
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className="link-draw text-fg">
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="link-draw inline-block py-1.5 text-fg">
               GitHub
             </a>
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link-draw text-fg">
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link-draw inline-block py-1.5 text-fg">
               LinkedIn
             </a>
           </dd>
@@ -48,7 +48,7 @@ export default function Contact() {
         <div className="flex flex-col gap-2">
           <dt className="label">Resume</dt>
           <dd className="text-[15px]">
-            <a href={site.resume} target="_blank" rel="noopener noreferrer" className="link-draw text-fg">
+            <a href={site.resume} download="YousefJaber_Resume.pdf" className="link-draw inline-block py-1.5 text-fg">
               Download PDF
             </a>
           </dd>

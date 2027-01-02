@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
-import { heroLine, portrait, site, stack } from "@/lib/data";
+import { heroLine, portrait, site, stack, orbitStack } from "@/lib/data";
 
 export default function Hero() {
   const [first, second] = site.headline;
@@ -8,15 +8,15 @@ export default function Hero() {
   return (
     <section id="top" className="container-page pt-24 md:pt-28">
       <div className="mt-8 grid gap-10 md:mt-14 md:grid-cols-12 md:items-end md:gap-12">
-        <div className="md:col-span-7 lg:col-span-8">
-          <p className="rise font-mono text-[13px] text-fg-dim" style={{ ["--i" as string]: 0 }}>
+        <div className="md:col-span-8">
+          <p className="rise text-[16px] text-fg-muted" style={{ ["--i" as string]: 0 }}>
             {heroLine}
           </p>
           <h1
-            className="rise mt-6 font-display text-[clamp(40px,5.8vw,84px)] font-semibold leading-[1.02] tracking-[-0.035em] text-balance"
+            className="rise mt-6 font-display text-[clamp(41px,6.5vw,112px)] leading-[0.98] text-balance"
             style={{ ["--i" as string]: 1 }}
           >
-            {first} <span className="text-accent">{second}</span>
+            {first} {second}
           </h1>
 
           <p
@@ -29,25 +29,27 @@ export default function Hero() {
           <div className="rise mt-8 flex flex-wrap gap-3" style={{ ["--i" as string]: 3 }}>
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-fg px-6 text-[15px] font-medium text-bg transition-transform duration-200 hover:-translate-y-px active:translate-y-0 active:scale-[0.98]"
+              className="btn btn-solid"
             >
               Email me
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <a
               href={site.resume}
-              target="_blank"
+              download="YousefJaber_Resume.pdf"
+              type="application/pdf"
+              aria-label="Download résumé (PDF)"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]"
+              className="btn"
             >
               Resume
             </a>
           </div>
         </div>
 
-        <div className="rise md:col-span-5 lg:col-span-4" style={{ ["--i" as string]: 2 }}>
+        <div className="rise md:col-span-4" style={{ ["--i" as string]: 2 }}>
           <div className="relative isolate mx-auto max-w-[360px] md:max-w-none">
-            <div className="overflow-hidden rounded-md">
+            <div className="overflow-hidden">
               <Image
                 src={portrait.src}
                 alt={portrait.alt}
@@ -58,11 +60,6 @@ export default function Hero() {
                 className="aspect-[4/5] h-auto w-full object-cover object-[50%_35%]"
               />
             </div>
-            {/* Offset frame in the accent color: the one decorative move, echoing the old blueprint corners */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-3 -right-3 -z-10 hidden h-full w-full rounded-md border border-accent/60 sm:block"
-            />
           </div>
         </div>
       </div>
@@ -78,6 +75,20 @@ export default function Hero() {
           </div>
         ))}
       </dl>
+      <details className="group mt-7 border-y border-line">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-5 font-mono text-[13px] [&::-webkit-details-marker]:hidden">
+          ORBIT engineering stack
+          <span aria-hidden="true" className="text-xl text-accent group-open:rotate-45">+</span>
+        </summary>
+        <dl className="grid gap-x-8 gap-y-6 pb-7 sm:grid-cols-2 lg:grid-cols-4">
+          {orbitStack.map((group) => (
+            <div key={group.label} className="flex flex-col gap-2">
+              <dt className="label">{group.label}</dt>
+              <dd className="text-[14px] leading-relaxed text-fg-muted">{group.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     </section>
   );
 }

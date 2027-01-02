@@ -1,0 +1,37 @@
+name: Portfolio walkthrough
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund --prefer-offline
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run check:replay
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/check"
+          source "$RUNNER_TEMP/check/bin/activate"
+          pip install playwright==1.62.0 coverage==7.18.1
+          python -m playwright install --with-deps chromium webkit
+          python tools/verify_redesign.py
+          python tools/check_guidance.py
+          python tools/check_film.py
+          python tools/screens.py
+          python -m coverage run --branch --source=phone_preview,preview tools/test_phone.py
+          python -m coverage report -m --fail-under=100
+          python tools/check_phone_routes.py
+      - name: Check media and notices
+        run: npm run check:media

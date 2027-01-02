@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/.browsers/
+*.log
+__pycache__/
+/flight-*.png
+/audit-*.json
+/screens/
+
+/draft-*.txt
+/draft-*.png
+/recheck-*.json
+.local/
+.coverage*
+/film_probe.py
+/public/film/last-contact.mp4

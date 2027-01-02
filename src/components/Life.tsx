@@ -6,7 +6,7 @@ import Section from "./Section";
 
 function Tile({ photo, className, sizes }: { photo: Photo; className: string; sizes: string }) {
   return (
-    <div className={`group relative overflow-hidden rounded-md bg-bg-elev ${className}`}>
+    <div className={`group relative overflow-hidden bg-bg-elev ${className}`}>
       <Image
         src={photo.src}
         alt={photo.alt}

@@ -1,0 +1,10 @@
+.grid {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);border-top:1px solid var(--line);padding-top:24px}
+.grid small {display:block;margin-bottom:16px}
+.map {display:block;width:100%;height:clamp(240px,42vh,530px);background:var(--coal)}
+.grid .line {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0;font-size:clamp(13px,1.2vw,17px);font-variant-numeric:tabular-nums}
+.grid button {display:block;width:100%;border:0;border-bottom:1px solid var(--line);padding:13px 0;min-height:46px;text-align:left;color:var(--paper);background:none}
+.grid .line button {width:auto;min-width:90px}
+.grid button[aria-pressed=true],.grid button:hover {color:var(--flag)}
+.grid input {width:100%;min-height:44px;accent-color:var(--flag)}
+.grid p {font-size:14px;margin-top:14px;color:var(--dim)}
+@media(max-width:820px){.grid{grid-template-columns:100%}}

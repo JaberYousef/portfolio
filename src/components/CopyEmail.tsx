@@ -25,7 +25,7 @@ export default function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong px-4 font-mono text-[12px] text-fg transition-colors duration-200 hover:bg-fg hover:text-bg active:scale-[0.98]"
+      className="btn btn-small"
     >
       {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
       <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>

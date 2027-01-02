@@ -1,0 +1,50 @@
+.ot .ot-transfer input{display:block;width:100%;margin:12px 0;font:16px monospace;color:#efeee8;background:#101211;padding:12px;border:1px solid #959790}
+.ot .ot-transfer input:focus{outline:2px solid #ff844d}
+.ot .ot-transfer input[aria-invalid=true]{border-color:#ff844d}
+.ot,.ot *,.ot-open{box-sizing:border-box}
+.ot,.ot-open{--t-edge:#41443f;--t-accent:#ff844d;--t-text:#efeee8;font:16px/1.43 var(--font-archivo,Arial),sans-serif;text-align:left;letter-spacing:normal;color:var(--t-text);background:#101211;color-scheme:dark}
+body .ot button,body .ot select,body button.ot-open{font:500 14px/1.3 var(--font-archivo,Arial),sans-serif;min-height:44px;height:auto;padding:10px 14px;color:var(--t-text);background:#161816;border:1px solid var(--t-edge);border-radius:0;cursor:pointer;text-transform:none;letter-spacing:0;white-space:normal}
+body .ot button:disabled{opacity:.55;cursor:default}
+body .ot button:hover:not(:disabled),body .ot button[aria-pressed=true],body button.ot-open:hover{border-color:var(--t-accent);color:var(--t-text);background:#242521}
+body .ot button.ot-primary{background:var(--t-text);color:#111}
+body .ot button:focus-visible,body .ot select:focus-visible,.ot summary:focus-visible,body .ot-open:focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
+body>button.ot-open{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:14px;z-index:1200;border-left:3px solid var(--t-accent)}
+body:has(.ot-coach)>button.ot-open{display:none}
+.ot.ot-lab{position:fixed;inset:0;margin:auto;width:min(670px,96vw);height:fit-content;max-width:96vw;max-height:92dvh;padding:clamp(16px,3vw,30px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--t-edge);border-radius:0;box-shadow:none}
+.ot-lab::backdrop{background:#000b}
+.ot.ot-lab:not([open]){display:none}
+.ot.ot-lab h2{font:540 clamp(24px,3.4vw,36px)/1.08 var(--font-archivo,Arial),sans-serif;letter-spacing:-.03em;margin:18px 0}
+.ot small,.ob .ot small{font:12px/1.5 var(--font-code,monospace);color:var(--t-accent);display:block;white-space:normal;letter-spacing:0;text-transform:none}
+.ot strong,.ob .ot strong{display:block;color:var(--t-text);font-size:18px;font-weight:550}
+.ot p,.ob .ot p{font:15px/1.45 var(--font-archivo,Arial),sans-serif;color:#c1c4bc;max-width:74ch;margin:5px 0 12px}
+.ot-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ot-lab>.ot-row:first-child{justify-content:space-between}
+.ot-modes,.ot-choices{display:grid;gap:8px;margin:14px 0}
+.ot .ot-modes button,.ot .ot-choices button{text-align:left}
+.ot .ot-modes small{color:#bcbeb8;margin-top:4px}
+.ot label,.ot select{width:100%;display:block;min-width:0;margin:8px 0}
+.ot summary{cursor:pointer;min-height:42px;padding:10px 0}
+.ot .ot-instrument{border-left:2px solid var(--t-accent);background:#191b19;padding:12px 14px;margin:14px 0}
+.ot .ot-instrument dl{margin:8px 0;display:block}
+.ot .ot-instrument dl>div{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;padding:5px 0;border-top:1px solid var(--t-edge)}
+.ot .ot-instrument dt,.ot .ot-instrument dd{margin:0;color:var(--t-text);font:14px/1.4 var(--font-code,monospace);overflow-wrap:anywhere}
+.ot .ot-instrument dt{color:#c4c7be;flex:auto}
+.ot .ot-instrument .ot-change dd{color:var(--t-accent)}
+.ot .ot-instrument .ot-chart{display:flex;position:relative;height:54px;gap:1px;align-items:end;margin:12px 0;background:#101211}
+.ot-chart i{position:relative;flex:1;background:#eeeae1;min-width:0}
+.ot .ot-question{margin-top:14px}
+.ot .ot-nav{border-top:1px solid var(--t-edge);padding-top:12px}
+.ot-mask{position:fixed;z-index:2147483000;pointer-events:none;border:2px solid #ff8247;box-shadow:0 0 0 200vmax #0008}
+.ot.ot-coach{position:fixed;z-index:2147483001;bottom:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;padding:15px 4vw max(15px,env(safe-area-inset-bottom));gap:16px;width:100%;height:auto;max-height:46dvh;overflow:auto;border:0;border-top:1px solid var(--t-accent);outline:0}
+.ot.ot-coach .ot-row{flex:none}
+.ot.ot-coach p{margin-bottom:0}
+@media(max-width:840px){
+.ot.ot-coach{display:block;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+.ot.ot-coach .ot-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+body .ot.ot-coach button{padding:6px 2px;font-size:13px}
+.ot.ot-coach p{font-size:14px}
+.ot.ot-coach strong{font-size:16px}
+}
+@media(max-height:480px){.ot.ot-coach{max-height:50dvh}.ot.ot-coach p{font-size:13px}.ot.ot-coach .ot-row{margin-top:4px}}
+
+.ob .ot-picks{display:grid;gap:8px;margin:16px 0}

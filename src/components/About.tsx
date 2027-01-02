@@ -8,7 +8,7 @@ export default function About() {
     <Section id="about" title="How I work.">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
         <Reveal className="max-w-[420px] lg:col-span-5 lg:max-w-none">
-          <div className="overflow-hidden rounded-md border border-line">
+          <div className="overflow-hidden border border-line">
             <Image
               src={about.photo.src}
               alt={about.photo.alt}

@@ -40,16 +40,10 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
       <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between gap-6">
         <a href="#top" className="group flex items-center gap-2.5" aria-label={`${site.name}, back to top`}>
-          <span
-            aria-hidden="true"
-            className="grid size-8 place-items-center rounded-full bg-accent font-display text-[13px] font-bold tracking-tight text-bg transition-transform duration-300 group-hover:rotate-[-8deg]"
-          >
-            YJ
-          </span>
-          <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-fg">{site.name}</span>
+          <span className="whitespace-nowrap text-[15px] font-[650] sm:text-[17px] tracking-[-0.01em] text-fg [font-stretch:125%]">{site.name}</span>
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -60,7 +54,7 @@ export default function Nav() {
                 <a
                   href={link.href}
                   aria-current={isActive ? "true" : undefined}
-                  className={`font-mono text-[12px] transition-colors duration-200 ${
+                  className={`inline-block py-3 text-[14px] transition-colors duration-200 ${
                     isActive ? "text-fg" : "text-fg-dim hover:text-fg"
                   }`}
                 >
@@ -74,9 +68,9 @@ export default function Nav() {
         <div className="flex items-center gap-2">
           <a
             href={site.resume}
-            target="_blank"
+            download="YousefJaber_Resume.pdf"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center rounded-full border border-line-strong px-4 font-mono text-[12px] text-fg transition-colors duration-200 hover:bg-fg hover:text-bg sm:inline-flex"
+            className="btn btn-small hidden sm:inline-flex"
           >
             Resume
           </a>
@@ -87,9 +81,9 @@ export default function Nav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-9 place-items-center rounded-full border border-line-strong text-fg md:hidden"
+            className="grid size-11 place-items-center text-fg md:hidden"
           >
-            {open ? <X size={15} aria-hidden="true" /> : <List size={15} aria-hidden="true" />}
+            {open ? <X size={20} aria-hidden="true" /> : <List size={20} aria-hidden="true" />}
           </button>
         </div>
       </nav>
@@ -109,8 +103,9 @@ export default function Nav() {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    download={link.href === site.resume ? "YousefJaber_Resume.pdf" : undefined}
                     onClick={() => setOpen(false)}
-                    className="block py-3 text-2xl font-medium tracking-tight text-fg"
+                    className="block border-b border-line py-4 font-display text-[34px] leading-none text-fg"
                   >
                     {link.label}
                   </a>

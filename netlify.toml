@@ -1,8 +1,27 @@
-[build]
-  command = "npm run build"
-  publish = "out"
+[[headers]]
+  for = "/YousefJaber_Resume.pdf"
+  [headers.values]
+    Content-Disposition = "attachment; filename=\"YousefJaber_Resume.pdf\""
+    Cache-Control = "public, max-age=0, must-revalidate"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+[build]
+  publish = "out"
+  command = "npm run build:release"
+
+  [build.environment]
+    NODE_VERSION = "24"
+    NEXT_TELEMETRY_DISABLED = "1"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Link = '</orbit-credits.txt>; rel="author"; type="text/plain"'
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; worker-src 'self' blob:"
+
+[[headers]]
+  for = "/orbit/worker.js"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
