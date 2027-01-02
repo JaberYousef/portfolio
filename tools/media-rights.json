@@ -110,5 +110,17 @@
     "owner": "Yousef Jaber (ORBIT production)",
     "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
     "reviewedBy": "Portfolio publisher, 2027-01-02"
+  },
+  "last-contact-short.webm": {
+    "sha256": "4d6b5fa32723add7c57de79bfaa1abcb1aa96d65d3f4676fa17fd5bfbf32fe89",
+    "owner": "Yousef Jaber (ORBIT production)",
+    "source": "VP9 and Opus transcode of last-contact-short.mp4",
+    "permission": "Approved for this portfolio by the project owner. Third-party inputs reviewed separately.",
+    "reviewedBy": "Portfolio publisher, 2027-01-02",
+    "dependencies": [
+      "last-contact-short.mp4"
+    ],
+    "audioProvenance": "Local procedural synthesis documented in FILM-README.md and score.py / score_short.py. No third-party recording identified.",
+    "reviewStatus": "Original production with credited dependencies."
   }
 }

@@ -23,6 +23,9 @@ globalThis.Player=(()=>{
   words(c,'Concept film. Simulated systems.',w/2,min(h-max(8,h*.03),y+R*2.65+max(12,R*.4)+max(20,R*.72)),max(10,R*.25),400,.4,smooth(5.2,5.9,s)*.55)}
  // ---------------------------------------------------------------- handoff
  // Inside the ORBIT page the film ends by giving its mark to the site header: centre and unit size, in page pixels.
+ const mp4=video.canPlayType('video/mp4; codecs="avc1.64001F, mp4a.40.2"');
+ const webm=!FULL&&video.canPlayType('video/webm; codecs="vp9, opus"');
+ const sources=webm?['/film/last-contact-short.webm',FILE[1]]:[FILE[1]];
  const EMBED=params.has('embed')&&parent!==window;
  function tell(event){const box=mode==='reel'?Math.min(W,H*2.39):W,tall=mode==='reel'?box/2.39:H,aspect=box/tall,ring=2*min(.125,.076*aspect),unit=ring*tall/24;parent.postMessage({type:'orbit-intro',event,x:innerWidth/2-4.24*12*unit,y:innerHeight/2,unit},location.origin)}
  if(EMBED)addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='orbit-intro:taken')document.body.classList.add('taken')});
@@ -38,7 +41,7 @@ globalThis.Player=(()=>{
  function step(n){raf=0;if(!playing)return;const dt=n-last;last=n;if(mode==='reel'){if(video.readyState>0)time=video.currentTime}else time=max(0,now());
   if(mode==='live'&&dt<400){slow=max(0,slow+(dt>46?1:-1));if(slow>12&&scale>.5){scale=max(.5,scale*.78);slow=0;size()}}
   if(time>=END){time=END;finish();return}draw();raf=requestAnimationFrame(step)}
- function begin(){if(!ready)return;stage.classList.remove('card');if(time>=END-.01)time=0;ended=false;document.body.classList.remove('done');playing=true;document.body.classList.add('playing');play.setAttribute('aria-label','Pause');play.dataset.on='1';if(mode==='reel'){video.currentTime=time;video.muted=muted||!(heard||(audio&&audio.state==='running'));if(video.error){videoFailure();return}
+ function begin(){if(!ready)return;stage.classList.remove('card');if(time>=END-.01)time=0;ended=false;document.body.classList.remove('done');playing=true;document.body.classList.add('playing');play.setAttribute('aria-label','Pause');play.dataset.on='1';if(mode==='reel'){if(time>0||video.currentTime>0)video.currentTime=time;video.muted=muted||!heard;if(video.error){videoFailure();return}
    video.play().catch(e=>{
     if(!playing||e.name==='AbortError')return;
     video.muted=true;return video.play();
@@ -66,23 +69,52 @@ globalThis.Player=(()=>{
  // ---------------------------------------------------------------- loading
  function videoFailure(){
   if(mode!=='reel'||ended)return;
+  if(sources.length){loadVideo();return}
   halt();ended=true;
   if(EMBED)tell('skip');
   else $('#about').textContent='Video unavailable. Return to ORBIT to explore the simulation.';
  }
- function reel(){if(mode==='reel')return;const was=playing;halt();mode='reel';film.hidden=true;video.hidden=false;// The local preview server has no byte ranges, so the file is held in memory to stay seekable.
-  fetch(FILE[1]).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{video.src=URL.createObjectURL(b);video.onloadedmetadata=()=>{video.currentTime=min(time,END-.05);if(playing)begin()}}).catch(()=>{video.src=FILE[1]});video.addEventListener('error',videoFailure);video.addEventListener('ended',()=>{if(playing)finish()});label();if(was)begin()}
+ async function loadVideo(){
+  const src=sources.shift();
+  if(!src)return videoFailure();
+  video.muted=true;
+  try{
+   const response=await fetch(src);
+   if(!response.ok)throw Error('Missing reel');
+   const blob=await response.blob();
+   if(!ended)video.src=URL.createObjectURL(blob);
+  }catch{video.src=src}
+ }
+ function reel(){
+  if(mode==='reel')return;
+  const was=playing;halt();mode='reel';film.hidden=true;video.hidden=false;
+  video.onloadedmetadata=()=>{if(time>0)video.currentTime=min(time,END-.05)};
+  if(was)playing=true;
+  video.onloadeddata=()=>{if(ready&&!ended&&playing&&video.paused)begin()};
+  video.addEventListener('error',videoFailure);
+  video.addEventListener('ended',()=>{if(playing)finish()});
+  loadVideo();label();
+ }
+ function softwareOnly(){
+  const probe=document.createElement('canvas');
+  const gl=probe.getContext('webgl2',{failIfMajorPerformanceCaveat:true});
+  if(!gl)return true;
+  const ext=gl.getExtension('WEBGL_debug_renderer_info');
+  const name=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'';
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return /swiftshader|llvmpipe|software rasterizer|softpipe/i.test(name);
+ }
  const progress=v=>$('#load i').style.transform=`scaleX(${v})`;
  async function load(){document.body.classList.toggle('embed',EMBED);document.body.classList.toggle('film',FULL);document.title=FULL?'ORBIT / Last Contact':'ORBIT';$('#about').textContent=FULL?$('#about').textContent:'A 10-second film. From orbit to the ocean floor past a spacecraft, an aircraft, a ground vehicle, a surface vessel and an underwater vehicle, whose lamp becomes the ring of the ORBIT mark. All vehicles are concept designs and all systems are simulated.';layout();
   try{audio=new (window.AudioContext||window.webkitAudioContext)();gain=audio.createGain();gain.gain.value=LEVEL;gain.connect(audio.destination);audio.onstatechange=label}catch{audio=null}
   const song=audio?fetch(FILE[0],{credentials:location.port==='4193'?'same-origin':'omit'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>audio.decodeAudioData(b)).then(b=>buffer=b).catch(()=>{}):null;
   // The replay archive stays the source of truth for the rest of ORBIT; the film only checks that it is reachable.
-  try{if(params.has('reel'))throw Error('Rendered reel requested');
+  try{if(params.has('reel')||(!params.has('live')&&(mp4||webm)&&softwareOnly()))throw Error('Rendered reel requested');
    const small=min(screen.width,screen.height)<700;await Film.init(film,{skies:Story.skies,rocks:Story.rocks,pano:small?1024:2048,volume:128},progress);
    const gl=Film.gl,px=new Uint8Array(4),cost=(t,w)=>{const a=performance.now(),[x,y]=Cut.pair(t),h=Math.round(w/2.39/2)*2;film.width=w;film.height=h;Film.draw(x,y,w,h);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-a};
-   if(!params.has('live')){const probe=FULL?17.9:2.5;cost(probe,960);const c=min(cost(probe,960),cost(probe+.05,960));if(c>95&&video.canPlayType('video/mp4; codecs="avc1.42E01E"'))throw Error('Software renderer');scale=c>95?min(.5,480/innerWidth):c<14?1:c<24?.85:c<40?.66:.5}
+   if(!params.has('live')){const probe=FULL?17.9:2.5;cost(probe,960);const c=min(cost(probe,960),cost(probe+.05,960));if(c>95&&(mp4||webm))throw Error('Software renderer');scale=c>95?min(.5,480/innerWidth):c<14?1:c<24?.85:c<40?.66:.5}
    for(const [a,d] of Cut.SHOTS){cost(a+d*.5,320);await new Promise(r=>setTimeout(r,0))}
-  }catch(e){console.info('Film: '+e.message+'. Using the rendered reel.');reel();await new Promise(r=>{video.oncanplay=r;video.onerror=r;setTimeout(r,9000)})}
+  }catch(e){console.info('Film: '+e.message+'. Using the rendered reel.');reel();await new Promise(r=>{video.oncanplay=r;setTimeout(r,9000)})}
   if(ended)return;
   await Promise.race([song,new Promise(r=>setTimeout(r,6000))]);await Promise.race([Promise.all(['400 20px Archivo','650 20px Archivo'].map(f=>document.fonts.load(f,'ORBIT'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});if(ended)return;ready=true;layout();document.body.classList.add('ready');label();
   if(calm.matches&&EMBED){tell('skip');return}

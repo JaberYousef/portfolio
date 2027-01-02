@@ -6,7 +6,7 @@ const records = JSON.parse(readFileSync(new URL("./media-rights.json", import.me
 const exported = new URL("../out/", import.meta.url);
 const required = [
   "earth-day.jpg", "earth-night.jpg", "earth-clouds.jpg",
-  "last-contact.mp4", "last-contact-short.mp4",
+  "last-contact.mp4", "last-contact-short.mp4", "last-contact-short.webm",
   "chapters/orbit.mp4", "chapters/orbit.webp", "chapters/orbit-tall.webp",
 ];
 function content(path) {
