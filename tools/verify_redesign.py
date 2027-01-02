@@ -8,8 +8,7 @@ import re
 import sys
 import threading
 from contextlib import contextmanager
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -74,17 +73,13 @@ def inventory():
         require(any(p.is_file() and p.stat().st_size for p in (SITE/folder).rglob("*")),folder)
 
 
-class Handler(SimpleHTTPRequestHandler):
-    def log_message(self,*args):
-        pass
-
-    def list_directory(self,path):
-        self.send_error(404)
-
-
 @contextmanager
 def server():
-    with ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(SITE))) as http:
+    # Exercise the same range requests, headers and file handling as the preview.
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from preview import Preview
+    with ThreadingHTTPServer(("127.0.0.1",0), Preview) as http:
         thread=threading.Thread(target=http.serve_forever,daemon=True)
         thread.start()
         try:

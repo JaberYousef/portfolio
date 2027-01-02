@@ -5,7 +5,7 @@ export default function Player() {
   useEffect(() => {
     let stopped = false;
     document.body.classList.add("silent");
-    const sources = ["shaders.js?v=10","engine.js?v=11","story.js?v=10","short.js?v=11","player.js?v=25"];
+    const sources = ["shaders.js?v=10","engine.js?v=11","story.js?v=10","short.js?v=11","player.js?v=26"];
     const load = () => {
       const file = sources.shift();
       if (!file || stopped) return;

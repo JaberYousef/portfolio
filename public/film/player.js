@@ -74,16 +74,13 @@ globalThis.Player=(()=>{
   if(EMBED)tell('skip');
   else $('#about').textContent='Video unavailable. Return to ORBIT to explore the simulation.';
  }
- async function loadVideo(){
+ function loadVideo(){
   const src=sources.shift();
   if(!src)return videoFailure();
+  // Let the browser stream and seek by range, including on mobile WebKit.
   video.muted=true;
-  try{
-   const response=await fetch(src);
-   if(!response.ok)throw Error('Missing reel');
-   const blob=await response.blob();
-   if(!ended)video.src=URL.createObjectURL(blob);
-  }catch{video.src=src}
+  video.src=src;
+  video.load();
  }
  function reel(){
   if(mode==='reel')return;

@@ -11,7 +11,10 @@ with server() as base, sync_playwright() as pw:
             p.on('pageerror',lambda error:errors.append(str(error)))
             p.goto(base.replace('/orbit/','/intro/')+'?live&'+kind)
             p.wait_for_function("typeof Player !== 'undefined' && typeof Short !== 'undefined' && typeof Story !== 'undefined'")
-            p.wait_for_function("document.body.classList.contains('ready')",timeout=60000)
+            # Forced live mode pre-renders every shot even on software GPUs.
+            # Budget per shot here. The embedded player still has a 28 s handoff test.
+            shots=p.evaluate("(full) => (full ? Story : Short).SHOTS.length",kind=="film")
+            p.wait_for_function("document.body.classList.contains('ready')",timeout=30000+shots*8000)
             assert p.evaluate("Player.mode")=="live", "WebGL did not initialize"
             count=p.evaluate("""duration=>{
                 const cut = duration===10 ? Short : Story;
