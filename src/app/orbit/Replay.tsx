@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Globe from "./Globe";
 import Shell, { href } from "./Shell";
 import { domains, headerNotes, labels, reading, ticks, two, type Incident } from "./incident";
@@ -118,16 +118,26 @@ export default function Replay({ section }: { section: "mission" | "tutorial" })
     if (guide && u !== unit) setAnswer(-1);
     setUnit(u);
   };
+  // Finish the focus transfer before the next keyboard action can arrive.
+  const focusPending = useRef(false);
+  function focusHeading() {
+    focusStep.current?.focus({preventScroll:true});
+    focusStep.current?.closest("section")?.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  useLayoutEffect(() => {
+    if (!focusPending.current) return;
+    focusPending.current = false;
+    focusHeading();
+  }, [step]);
+
   const goto = (k: number) => {
     try {
       if (k) localStorage.setItem("orbit-investigation-v1",String(k));
       else localStorage.removeItem("orbit-investigation-v1");
     } catch { /* keep navigation available without storage */ }
     setSavedStep(0);
-    requestAnimationFrame(() => {
-      focusStep.current?.focus({preventScroll:true});
-      focusStep.current?.closest("section")?.scrollIntoView({block:"start",behavior:"instant"});
-    });
+    focusPending.current = k !== step;
+    if (k === step) focusHeading();
     setStep(k);
     setAnswer(-1);
     jump(ticks[k]);
