@@ -114,8 +114,7 @@ globalThis.Player=(()=>{
   }catch(e){console.info('Film: '+e.message+'. Using the rendered reel.');reel();await new Promise(r=>{video.oncanplay=r;setTimeout(r,9000)})}
   if(ended)return;
   await Promise.race([song,new Promise(r=>setTimeout(r,6000))]);await Promise.race([Promise.all(['400 20px Archivo','650 20px Archivo'].map(f=>document.fonts.load(f,'ORBIT'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});if(ended)return;ready=true;layout();document.body.classList.add('ready');label();
-  if(calm.matches&&EMBED){tell('skip');return}
-  if(calm.matches){time=END-.01;if(mode==='reel')stage.classList.add('card');ended=true;document.body.classList.add('done');draw();return}
+  if(calm.matches&&!EMBED){time=END-.01;if(mode==='reel')stage.classList.add('card');ended=true;document.body.classList.add('done');draw();return}
   if(document.hidden){draw();document.addEventListener('visibilitychange',function go(){if(!document.hidden){document.removeEventListener('visibilitychange',go);begin()}});return}
   begin()}
  load().catch(e=>{console.error(e);document.body.classList.add('ready','done')});

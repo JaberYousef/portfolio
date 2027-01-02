@@ -5,7 +5,7 @@ export default function Orbit() {
   const orbit = projects.find((p) => p.slug === "orbit")!;
   return (
     <section id="orbit" aria-labelledby="orbit-feature" className="mt-24 bg-[#0a0b0b] text-[#ecebe4] md:mt-32">
-      <a href="/orbit/?intro" tabIndex={-1} aria-hidden="true" className="group block overflow-hidden">
+      <a href="/orbit/?intro=play" tabIndex={-1} aria-hidden="true" className="group block overflow-hidden">
         <picture>
           <source media="(max-width: 767px) and (orientation: portrait)" srcSet="/chapters/orbit-tall.webp" width={1080} height={1350} />
           <img src="/chapters/orbit.webp" alt="" width={2000} height={1000} loading="lazy" decoding="async" className="h-auto w-full object-cover transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.02] md:max-h-[82svh]" />
@@ -23,7 +23,8 @@ export default function Orbit() {
         <div className="md:col-span-5">
           <p className="max-w-[52ch] text-[17px] leading-relaxed text-[#a7a9a2]">{orbit.description}</p>
           <div className="mt-7 flex flex-wrap gap-2 [--accent:#ff722f] [--bg:#0a0b0b] [--fg:#ecebe4] [--line-strong:rgb(236_235_228/0.32)]">
-            <a href="/orbit/?intro" className="btn btn-solid">Explore ORBIT</a>
+            <a href="/orbit/?intro=play" className="btn btn-solid">Explore ORBIT<span className="hidden motion-reduce:inline"> · Play intro</span></a>
+            <span className="hidden motion-reduce:inline"><a href="/orbit/" className="btn">Skip intro</a></span>
             <a href="/orbit/tutorial/" className="btn">Walk through a failure</a>
           </div>
         </div>
