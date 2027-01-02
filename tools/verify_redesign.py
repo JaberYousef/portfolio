@@ -335,7 +335,10 @@ def exercise(engine,width,height):
                         if target.endswith("/11"):
                             contains(r"holding.{0,30}10\s*s")
                     else:
-                        expect(page.locator("#endurance")).to_be_visible()
+                        # The totals are static. Wait for replay decoding and the
+                        # subsequent anchor scroll before leaving this document.
+                        expect(page.locator("#evidence a").first).to_be_attached()
+                        expect(page.locator("#endurance")).to_be_in_viewport()
                         contains("345,600")
             check(prefix+" cached overview links",deep_links)
         # Test actual origin loss. Only this check's temporary server has exited.
