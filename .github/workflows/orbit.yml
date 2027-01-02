@@ -1,11 +1,14 @@
 name: Portfolio walkthrough
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   site:
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -33,5 +36,25 @@ jobs:
           python -m coverage run --branch --source=phone_preview,preview tools/test_phone.py
           python -m coverage report -m --fail-under=100
           python tools/check_phone_routes.py
+      - name: Check playback on the hosted preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          PREVIEW: https://deploy-preview-${{ github.event.number }}--yousefjaber.netlify.app/
+        run: '"$RUNNER_TEMP/check/bin/python" tools/verify_redesign.py --hosted "$PREVIEW"'
       - name: Check media and notices
         run: npm run check:media
+  production:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test the public portfolio after Netlify builds
+        run: |
+          python3 -m venv "$RUNNER_TEMP/check"
+          source "$RUNNER_TEMP/check/bin/activate"
+          pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium webkit
+          python tools/verify_redesign.py --hosted https://yousefjaber.netlify.app/

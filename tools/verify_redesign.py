@@ -91,6 +91,25 @@ def server():
             thread.join()
 
 
+def check_entry(page, home):
+    """Verify actual media playback and the transition, including on hosted builds."""
+    from playwright.sync_api import expect
+    page.goto(home,wait_until="domcontentloaded")
+    page.get_by_role("link",name=re.compile("^Explore ORBIT")).click()
+    film=page.locator(".ob-film video")
+    expect(film).to_be_visible(timeout=15000)
+    expect(film).to_have_attribute("playsinline","")
+    page.wait_for_function("""() => {
+      const v=document.querySelector('.ob-film video');
+      return v && v.videoWidth>0 && !v.paused && v.currentTime>0.2;
+    }""",timeout=15000)
+    expect(page.locator('.ob-film[data-phase="land"]')).to_be_attached(timeout=18000)
+    assert film.evaluate("v=>v.currentTime")>=10
+    print("Decoded intro",film.evaluate("v=>[v.currentSrc,v.videoWidth,v.currentTime]"),flush=True)
+    expect(film).to_have_count(0,timeout=6000)
+    expect(page.locator(".ob-hero")).to_be_visible()
+
+
 def exercise(engine,width,height):
     from playwright.sync_api import expect
     local=ROOT/".browsers"/"webkit-2336"/"Playwright.exe"
@@ -134,26 +153,7 @@ def exercise(engine,width,height):
                 # the old illustrated sequence or its CSS selectors.
                 page.emulate_media(reduced_motion="reduce" if width<600 else "no-preference")
                 try:
-                    page.add_init_script("""window.addEventListener('message', e => {
-                      if (e.origin === location.origin && e.data?.type === 'orbit-intro')
-                        window.orbitFilmResult = e.data.event;
-                    })""")
-                    page.goto(base.removesuffix("orbit/"))
-                    page.get_by_role("link",name=re.compile("^Explore ORBIT")).click()
-                    film=page.locator('iframe[title="ORBIT intro, 10 seconds"]')
-                    expect(film).to_be_attached(timeout=12000)
-                    expect(film).to_have_attribute("src","/intro/?embed")
-                    try:
-                        expect(film).to_have_count(0,timeout=28000)
-                    finally:
-                        print("Intro handoff", page.evaluate("""() => {
-                          const frame=document.querySelector('iframe')?.contentWindow;
-                          const video=frame?.document.querySelector('video');
-                          return {result:window.orbitFilmResult, ready:video?.readyState,
-                            paused:video?.paused, error:video?.error?.code, time:video?.currentTime,
-                            player:frame?.Player?.mode, elapsed:frame?.Player?.time};
-                        }"""),flush=True)
-                    assert page.evaluate("window.orbitFilmResult") == "end", "Intro skipped instead of completing"
+                    check_entry(page,base.removesuffix("orbit/"))
                     expect(page.locator("main").first).to_be_visible()
                     expect(button("Watch the full film")).to_be_visible()
                     expect(button("Play intro")).to_be_visible()
@@ -380,7 +380,19 @@ if __name__=="__main__":
     sys.stdout.reconfigure(errors="replace")
     parser=argparse.ArgumentParser()
     parser.add_argument("--static-only",action="store_true")
+    parser.add_argument("--hosted",help="Run only the browser entry test on the portfolio or its Netlify preview")
     args=parser.parse_args()
+    if args.hosted:
+        if not re.fullmatch(r"https://(?:deploy-preview-[0-9]+--)?yousefjaber\.netlify\.app/",args.hosted):
+            parser.error("Unexpected portfolio origin")
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            for engine,width in ((pw.chromium,1440),(pw.webkit,390)):
+                with engine.launch() as browser:
+                    page=browser.new_page(viewport={"width":width,"height":844},is_mobile=width<600,has_touch=width<600)
+                    page.on("pageerror",lambda e:print("Page error",e))
+                    check_entry(page,args.hosted)
+        sys.exit(0)
     check("Endurance and mutation evidence",validation_totals)
     check("Export and media inventory",inventory)
     check("7,200 simulator observations",compare)
