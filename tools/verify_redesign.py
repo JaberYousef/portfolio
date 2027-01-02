@@ -67,6 +67,8 @@ def inventory():
         require(not pages, "Unexpected standalone pages: " + str(pages))
     for route in ROUTES:
         require((SITE / "orbit" / route / "index.html").is_file(), route or "Overview")
+        require(not (SITE / "orbit" / route).with_suffix(".html").exists(), "Ambiguous Netlify route "+route)
+    require(not (SITE/"intro.html").exists(), "Ambiguous Netlify intro route")
     for name in ("intro/index.html","orbit/worker.js","orbit-data/fleet.js"):
         require((SITE/name).stat().st_size>0, name)
     for folder in ("film","fleet","chapters"):
@@ -130,13 +132,14 @@ def exercise(engine,width,height):
             def intro():
                 # Explicit play from the redesigned entry point. Do not depend on
                 # the old illustrated sequence or its CSS selectors.
-                page.emulate_media(reduced_motion="no-preference")
+                page.emulate_media(reduced_motion="reduce" if width<600 else "no-preference")
                 try:
                     page.add_init_script("""window.addEventListener('message', e => {
                       if (e.origin === location.origin && e.data?.type === 'orbit-intro')
                         window.orbitFilmResult = e.data.event;
                     })""")
-                    page.goto(base+"?intro")
+                    page.goto(base.removesuffix("orbit/"))
+                    page.get_by_role("link",name=re.compile("^Explore ORBIT")).click()
                     film=page.locator('iframe[title="ORBIT intro, 10 seconds"]')
                     expect(film).to_be_attached(timeout=12000)
                     expect(film).to_have_attribute("src","/intro/?embed")
@@ -321,6 +324,23 @@ def exercise(engine,width,height):
                 check(prefix+" "+test.__name__,test)
             visit("")
             page.wait_for_function("!!navigator.serviceWorker.controller")
+            def deep_links():
+                for target in ["experiments/#endurance","mission/#air/1/11"]+["mission/#"+d+"/1/8" for d in DOMAIN]:
+                    visit("")
+                    link=page.locator('main a[href="/orbit/'+target+'"]').first
+                    link.click()
+                    expect(page).to_have_url(base+target)
+                    if target.startswith("mission"):
+                        expect(page.get_by_label("Replay second",exact=True)).to_have_value(target.split("/")[-1])
+                        if target.endswith("/11"):
+                            contains(r"holding.{0,30}10\s*s")
+                    else:
+                        # The totals are static. Wait for replay decoding and the
+                        # subsequent anchor scroll before leaving this document.
+                        expect(page.locator("#evidence a").first).to_be_attached()
+                        expect(page.locator("#endurance")).to_be_in_viewport()
+                        contains("345,600")
+            check(prefix+" cached overview links",deep_links)
         # Test actual origin loss. Only this check's temporary server has exited.
         def offline():
             for route in ROUTES:

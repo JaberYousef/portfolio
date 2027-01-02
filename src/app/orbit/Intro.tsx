@@ -25,10 +25,14 @@ export function useIntro() {
 
   // Arriving from the portfolio with ?intro plays the film first. The cover is set before hydration in page.tsx.
   useEffect(() => {
-    const root = document.documentElement;
-    if (!root.dataset.intro) return;
-    history.replaceState(history.state, "", location.pathname + location.hash);
-    const id = requestAnimationFrame(() => play("short"));
+    const params = new URLSearchParams(location.search);
+    if (!params.has("intro")) return;
+    const id = requestAnimationFrame(() => {
+      const requested = params.get("intro") === "play";
+      params.delete("intro");
+      history.replaceState(history.state, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
+      if (requested || !matchMedia("(prefers-reduced-motion: reduce)").matches) play("short");
+    });
     return () => cancelAnimationFrame(id);
   }, [play]);
 
