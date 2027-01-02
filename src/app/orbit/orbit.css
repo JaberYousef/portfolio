@@ -93,6 +93,12 @@ html:has(.ob) body { background: #0a0b0b; }
 /* ---------------------------------------------------------------- overview: opening */
 .ob-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: center; min-height: min(calc(100svh - var(--head) - 65px), 900px); padding: 40px var(--gutter) 76px; overflow: hidden; }
 .ob-hero-text { position: relative; z-index: 1; }
+.ob-core-stack { display: grid; order: 2; gap: 6px; max-width: 49ch; padding: 12px 0; margin: 16px 0 20px; border-block: 1px solid var(--line); text-decoration: none; }
+.ob-core-label { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; color: var(--dim); font: 400 11px/1.5 var(--font-code), monospace; letter-spacing: .08em; text-transform: uppercase; }
+.ob-core-label > span { font: 500 13px/1.5 var(--font-archivo), sans-serif; letter-spacing: 0; text-transform: none; }
+.ob-core-label > span span { margin-left: 4px; color: var(--flag); }
+.ob-core-stack:is(:hover,:focus-visible) .ob-core-label > span { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+.ob-core-tools { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--paper); font: 400 13px/1.65 var(--font-code), monospace; }
 .ob-hero h1 { font-size: clamp(66px, 12.2vw, 206px); font-stretch: 125%; font-weight: 650; letter-spacing: -0.03em; line-height: 0.8; margin: 26px 0 30px -0.045em; white-space: nowrap; }
 .ob-lede { font-size: clamp(22px, 2.1vw, 34px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
 .ob-hero .ob-lede { color: var(--paper); }
@@ -327,6 +333,8 @@ html[data-film="landing"] .ob-hero-text > :nth-child(2) { --n: 1; }
 html[data-film="landing"] .ob-hero-text > :nth-child(3) { --n: 2; }
 html[data-film="landing"] .ob-hero-text > :nth-child(4) { --n: 3; }
 html[data-film="landing"] .ob-hero-text > :nth-child(5), html[data-film="landing"] .ob-films { --n: 4; }
+html[data-film="landing"] .ob-core-stack { --n: 5; }
+html[data-film="landing"] .ob-hero .ob-actions { --n: 6; }
 html[data-film="landing"] .ob-hero figure { animation: ob-in 1.4s 0.9s both; }
 @keyframes ob-in { from { opacity: 0; } }
 @keyframes ob-up { from { opacity: 0; transform: translateY(24px); } }
@@ -361,6 +369,7 @@ html[data-intro] body::before { content: ""; position: fixed; inset: 0; z-index:
   .ob-hero figure { order: 1; margin: 6px -14% 0; }
   .ob-hero-text > p:not(.ob-lede) { order: 2; margin: 20px 0; }
   .ob-hero .ob-actions { order: 3; }
+  .ob-core-stack { margin: 6px 0 12px; max-width: none; }
   .ob-hero .ob-actions a { flex: 1 1 100%; min-height: 52px; }
   .ob-films { order: 4; position: static; justify-content: space-between; gap: 16px; padding-top: 6px; }
   .ob-index { display: none; }
