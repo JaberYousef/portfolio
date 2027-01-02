@@ -38,7 +38,11 @@ globalThis.Player=(()=>{
  function step(n){raf=0;if(!playing)return;const dt=n-last;last=n;if(mode==='reel'){if(video.readyState>0)time=video.currentTime}else time=max(0,now());
   if(mode==='live'&&dt<400){slow=max(0,slow+(dt>46?1:-1));if(slow>12&&scale>.5){scale=max(.5,scale*.78);slow=0;size()}}
   if(time>=END){time=END;finish();return}draw();raf=requestAnimationFrame(step)}
- function begin(){if(!ready)return;stage.classList.remove('card');if(time>=END-.01)time=0;ended=false;document.body.classList.remove('done');playing=true;document.body.classList.add('playing');play.setAttribute('aria-label','Pause');play.dataset.on='1';if(mode==='reel'){video.currentTime=time;video.muted=muted||!(heard||(audio&&audio.state==='running'));video.play().catch(()=>{video.muted=true;return video.play()}).catch(()=>{}).then(label);label()}else strike();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step);wake()}
+ function begin(){if(!ready)return;stage.classList.remove('card');if(time>=END-.01)time=0;ended=false;document.body.classList.remove('done');playing=true;document.body.classList.add('playing');play.setAttribute('aria-label','Pause');play.dataset.on='1';if(mode==='reel'){video.currentTime=time;video.muted=muted||!(heard||(audio&&audio.state==='running'));if(video.error){videoFailure();return}
+   video.play().catch(e=>{
+    if(!playing||e.name==='AbortError')return;
+    video.muted=true;return video.play();
+   }).catch(e=>{if(playing&&e.name!=='AbortError')videoFailure()}).then(label);label()}else strike();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step);wake()}
  function halt(hold){playing=false;cancelAnimationFrame(raf);raf=0;if(mode==='reel'&&!hold)video.pause();quiet();document.body.classList.remove('playing');play.setAttribute('aria-label',time>=END-.01?'Replay':'Play');play.dataset.on=''}
  function finish(){if(ended)return;const tail=node;node=null;halt(true);if(tail)tail.onended=()=>tail.disconnect();time=END;ended=true;document.body.classList.add('done');play.setAttribute('aria-label','Replay');draw();if(EMBED)tell('end')}
  function seek(t){time=clamp(t,0,END-.02);document.body.classList.remove('done');if(playing)begin();else if(mode==='reel')video.currentTime=time;else draw()}
@@ -60,8 +64,14 @@ globalThis.Player=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)halt()});
  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120)});
  // ---------------------------------------------------------------- loading
+ function videoFailure(){
+  if(mode!=='reel'||ended)return;
+  halt();ended=true;
+  if(EMBED)tell('skip');
+  else $('#about').textContent='Video unavailable. Return to ORBIT to explore the simulation.';
+ }
  function reel(){if(mode==='reel')return;const was=playing;halt();mode='reel';film.hidden=true;video.hidden=false;// The local preview server has no byte ranges, so the file is held in memory to stay seekable.
-  fetch(FILE[1]).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{video.src=URL.createObjectURL(b);video.onloadedmetadata=()=>{video.currentTime=min(time,END-.05);if(playing)begin()}}).catch(()=>{video.src=FILE[1]});video.addEventListener('ended',()=>{if(playing)finish()});label();if(was)begin()}
+  fetch(FILE[1]).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{video.src=URL.createObjectURL(b);video.onloadedmetadata=()=>{video.currentTime=min(time,END-.05);if(playing)begin()}}).catch(()=>{video.src=FILE[1]});video.addEventListener('error',videoFailure);video.addEventListener('ended',()=>{if(playing)finish()});label();if(was)begin()}
  const progress=v=>$('#load i').style.transform=`scaleX(${v})`;
  async function load(){document.body.classList.toggle('embed',EMBED);document.body.classList.toggle('film',FULL);document.title=FULL?'ORBIT / Last Contact':'ORBIT';$('#about').textContent=FULL?$('#about').textContent:'A 10-second film. From orbit to the ocean floor past a spacecraft, an aircraft, a ground vehicle, a surface vessel and an underwater vehicle, whose lamp becomes the ring of the ORBIT mark. All vehicles are concept designs and all systems are simulated.';layout();
   try{audio=new (window.AudioContext||window.webkitAudioContext)();gain=audio.createGain();gain.gain.value=LEVEL;gain.connect(audio.destination);audio.onstatechange=label}catch{audio=null}
@@ -70,10 +80,11 @@ globalThis.Player=(()=>{
   try{if(params.has('reel'))throw Error('Rendered reel requested');
    const small=min(screen.width,screen.height)<700;await Film.init(film,{skies:Story.skies,rocks:Story.rocks,pano:small?1024:2048,volume:128},progress);
    const gl=Film.gl,px=new Uint8Array(4),cost=(t,w)=>{const a=performance.now(),[x,y]=Cut.pair(t),h=Math.round(w/2.39/2)*2;film.width=w;film.height=h;Film.draw(x,y,w,h);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-a};
-   if(!params.has('live')){const probe=FULL?17.9:2.5;cost(probe,960);const c=min(cost(probe,960),cost(probe+.05,960));if(c>95)throw Error('Software renderer');scale=c<14?1:c<24?.85:c<40?.66:.5}
+   if(!params.has('live')){const probe=FULL?17.9:2.5;cost(probe,960);const c=min(cost(probe,960),cost(probe+.05,960));if(c>95&&video.canPlayType('video/mp4; codecs="avc1.42E01E"'))throw Error('Software renderer');scale=c>95?min(.5,480/innerWidth):c<14?1:c<24?.85:c<40?.66:.5}
    for(const [a,d] of Cut.SHOTS){cost(a+d*.5,320);await new Promise(r=>setTimeout(r,0))}
   }catch(e){console.info('Film: '+e.message+'. Using the rendered reel.');reel();await new Promise(r=>{video.oncanplay=r;video.onerror=r;setTimeout(r,9000)})}
-  await Promise.race([song,new Promise(r=>setTimeout(r,6000))]);await Promise.race([Promise.all(['400 20px Archivo','650 20px Archivo'].map(f=>document.fonts.load(f,'ORBIT'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});ready=true;layout();document.body.classList.add('ready');label();
+  if(ended)return;
+  await Promise.race([song,new Promise(r=>setTimeout(r,6000))]);await Promise.race([Promise.all(['400 20px Archivo','650 20px Archivo'].map(f=>document.fonts.load(f,'ORBIT'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});if(ended)return;ready=true;layout();document.body.classList.add('ready');label();
   if(calm.matches&&EMBED){tell('skip');return}
   if(calm.matches){time=END-.01;if(mode==='reel')stage.classList.add('card');ended=true;document.body.classList.add('done');draw();return}
   if(document.hidden){draw();document.addEventListener('visibilitychange',function go(){if(!document.hidden){document.removeEventListener('visibilitychange',go);begin()}});return}

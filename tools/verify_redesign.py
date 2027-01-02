@@ -137,11 +137,25 @@ def exercise(engine,width,height):
                 # the old illustrated sequence or its CSS selectors.
                 page.emulate_media(reduced_motion="no-preference")
                 try:
+                    page.add_init_script("""window.addEventListener('message', e => {
+                      if (e.origin === location.origin && e.data?.type === 'orbit-intro')
+                        window.orbitFilmResult = e.data.event;
+                    })""")
                     page.goto(base+"?intro")
                     film=page.locator('iframe[title="ORBIT intro, 10 seconds"]')
                     expect(film).to_be_attached(timeout=12000)
                     expect(film).to_have_attribute("src","/intro/?embed")
-                    expect(film).to_have_count(0,timeout=28000)
+                    try:
+                        expect(film).to_have_count(0,timeout=28000)
+                    finally:
+                        print("Intro handoff", page.evaluate("""() => {
+                          const frame=document.querySelector('iframe')?.contentWindow;
+                          const video=frame?.document.querySelector('video');
+                          return {result:window.orbitFilmResult, ready:video?.readyState,
+                            paused:video?.paused, error:video?.error?.code, time:video?.currentTime,
+                            player:frame?.Player?.mode, elapsed:frame?.Player?.time};
+                        }"""),flush=True)
+                    assert page.evaluate("window.orbitFilmResult") == "end", "Intro skipped instead of completing"
                     expect(page.locator("main").first).to_be_visible()
                     expect(button("Watch the full film")).to_be_visible()
                     expect(button("Play intro")).to_be_visible()
