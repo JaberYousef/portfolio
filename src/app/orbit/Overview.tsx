@@ -52,6 +52,13 @@ export default function Overview() {
             <p className="ob-lede">Mission operations and autonomous systems</p>
             <p>I built ORBIT to understand how software monitors and controls vehicles when sensors fail and communications drop. If the battery display still says 4.00 V, how do I know that reading is fresh?</p>
             <p className="ob-tip">I started with one spacecraft packet. Today ORBIT simulates 120 satellites, aircraft, ground vehicles, ships and underwater vehicles.</p>
+            <a className="ob-core-stack" href="#stack">
+              <span className="ob-core-label">Core tech stack <span>Full breakdown <span aria-hidden="true">↓</span></span></span>
+              <span className="ob-core-tools">
+                <span>C/C++ · Python · Rust · Zephyr</span>
+                <span>Linux · CCSDS · TypeScript · React</span>
+              </span>
+            </a>
             <div className="ob-actions">
               <a className="primary" href="/orbit/tutorial/">
                 Start guided investigation
